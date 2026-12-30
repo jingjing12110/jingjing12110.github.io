@@ -1,0 +1,71 @@
+---
+import {profile} from '../lib/data';
+import Analytics from '../components/common/Analytics.astro';
+import FontPicker from '../components/common/FontPicker.astro';
+import Navbar from '../components/common/Navbar.astro';
+import Sidebar from '../components/common/Sidebar.astro';
+import Footer from '../components/common/Footer.astro';
+import '../styles/theme.css';
+import '../styles/global.css';
+import '../styles/typography.css';
+import '../styles/sections.css';
+import '../styles/questions.css';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  structuredData?: Record<string, unknown>;
+}
+const {title, description, type = 'website', noindex = false, structuredData} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL('/images/branding/social-preview.png', Astro.site).href;
+const imageAlt = 'M²MechAI Research Group at Hunan University · Jingjing Jiang · Towards Self-Evolving Multimodal Intelligence. A robot works in a miniature laboratory.';
+---
+<!doctype html>
+<html lang="en" data-g5="follow">
+  <head>
+    <script is:inline>
+      // Apply preferences before first paint. Explicit preview URLs take precedence.
+      (() => {
+        const params = new URLSearchParams(location.search);
+        const data = document.documentElement.dataset;
+        let saved;
+        try { saved = JSON.parse(localStorage.getItem('site-fonts') || 'null'); } catch {}
+        data.g4 = (params.get('g4') ?? saved?.g4) === 'v2' ? 'v2' : 'v1';
+        const question = params.get('g5') ?? saved?.g5;
+        data.g5 = ['v1','v2'].includes(question) ? question : 'follow';
+      })();
+    </script>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    <meta property="og:site_name" content={profile.name}/>
+    <meta property="og:type" content={type}/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:url" content={canonical}/>
+    <meta property="og:image" content={imageUrl}/>
+    <meta property="og:image:alt" content={imageAlt}/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content={title}/>
+    <meta name="twitter:description" content={description}/>
+    <meta name="twitter:image" content={imageUrl}/>
+    <meta name="twitter:image:alt" content={imageAlt}/>
+    <link rel="icon" type="image/svg+xml" href="/images/branding/favicon.svg"/>
+    <link rel="canonical" href={canonical}/>
+    {noindex && <meta name="robots" content="noindex"/>}
+    {structuredData && !noindex && <script type="application/ld+json" is:inline set:html={
+      JSON.stringify({'@context':'https://schema.org', ...structuredData}).replaceAll('<','\\u003c')
+    }/>}
+  </head>
+  <body id="top">
+    <a class="skip-content" href="#main-content">Skip to content</a>
+    <Navbar/>
+    <FontPicker/>
+    <main><Sidebar/><div id="main-content" tabindex="-1"><slot/><Footer/></div></main>
+    <Analytics/>
+  </body>
+</html>

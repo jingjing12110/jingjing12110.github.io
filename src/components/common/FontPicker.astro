@@ -1,0 +1,216 @@
+---
+import { Image } from 'astro:assets';
+import cat from '../../assets/typography-cat.png';
+
+const groups = [
+  {key:'g4', title:'Theme', options:[['v1','Modern'], ['v2','Classic']]},
+  {key:'g5', title:'Question style', options:[['follow','Auto'], ['v1','Expressive'], ['v2','Editorial']]}
+];
+---
+<div id="font-picker" hidden>
+  <button class="trigger" aria-label="M² Stylist" aria-controls="font-options" aria-expanded="false">
+    <Image src={cat} alt="" width={168} quality={95} draggable="false" />
+  </button>
+  <form id="font-options" aria-label="M² Stylist settings" hidden>
+    <button type="button" class="close" aria-label="Close M² Stylist settings">
+      <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    {groups.map(({key,title,options})=>(
+      <fieldset class={key}>
+        <legend>{title}</legend>
+        <div class="choices">
+        {options.map(([value,label])=>(
+          <label title={value==='follow' ? 'Match theme' : undefined}>
+            <input type="radio" name={key} value={value} aria-label={value==='follow' ? 'Auto (match theme)' : undefined}/>
+            <span class:list={['name',key+'-'+value]}>{label}</span>
+          </label>
+        ))}
+        </div>
+      </fieldset>
+    ))}
+    <button class="reset" type="button">
+      <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v5h5M3 8a7 7 0 1 1 1 7"/>
+      </svg>
+      Restore defaults
+    </button>
+  </form>
+</div>
+<script>
+  const picker = document.querySelector<HTMLElement>('#font-picker')!;
+  const trigger = picker.querySelector('button')!;
+  const panel = picker.querySelector('form')!;
+  const data = document.documentElement.dataset;
+  function sync() {
+    for (const radio of panel.querySelectorAll('input')) {
+      radio.checked = radio.value === data[radio.name];
+    }
+  }
+  function choose(g4:string, g5:string) {
+    data.g4 = g4;
+    data.g5 = g5;
+    sync();
+    try { localStorage.setItem('site-fonts', JSON.stringify({g4,g5})); } catch {}
+    const url = new URL(location.href);
+    if (url.searchParams.has('g4') || url.searchParams.has('g5')) {
+      url.searchParams.delete('g4');
+      url.searchParams.delete('g5');
+      history.replaceState(history.state, '', url);
+    }
+    window.dispatchEvent(new Event('sitefontschange'));
+  }
+  function close(restoreFocus=true) {
+    panel.hidden = true;
+    trigger.setAttribute('aria-expanded','false');
+    if (restoreFocus) trigger.focus({preventScroll:true});
+  }
+  trigger.onclick = () => {
+    if (!panel.hidden) return close();
+    panel.hidden = false;
+    panel.scrollTop = 0;
+    trigger.setAttribute('aria-expanded','true');
+    panel.querySelector<HTMLInputElement>('input:checked')?.focus({preventScroll:true});
+  };
+  panel.onchange = () => {
+    const values = new FormData(panel);
+    choose(String(values.get('g4')), String(values.get('g5')));
+  };
+  panel.querySelector<HTMLButtonElement>('.reset')!.onclick = () => choose('v1','follow');
+  panel.querySelector<HTMLButtonElement>('.close')!.onclick = () => close();
+  document.addEventListener('keydown', event => {
+    if (!panel.hidden && event.key === 'Escape') close();
+  });
+  for (const type of ['pointerdown','focusin']) {
+    document.addEventListener(type, event => {
+      if (!panel.hidden && !picker.contains(event.target as Node)) close(false);
+    });
+  }
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    close(false);
+    const params = new URLSearchParams(location.search);
+    try {
+      const saved = JSON.parse(localStorage.getItem('site-fonts') || 'null');
+      if (!saved) return;
+      if (!params.has('g4')) data.g4 = saved.g4;
+      if (!params.has('g5')) data.g5 = saved.g5;
+      sync();
+      window.dispatchEvent(new Event('sitefontschange'));
+    } catch {}
+  });
+  sync();
+  picker.hidden = false;
+
+  // Reserve space only when the footer arrow enters the same corner.
+  const topLink = document.querySelector<HTMLElement>('#site-footer .top');
+  if (topLink) {
+    const avoidFooter = () => {
+      const rect = topLink.getBoundingClientRect();
+      const near = !topLink.hasAttribute('data-short-page') &&
+        rect.top < innerHeight && rect.right + 10 > trigger.getBoundingClientRect().left;
+      picker.toggleAttribute('data-near-footer', near);
+    };
+    new IntersectionObserver(avoidFooter).observe(topLink);
+    new MutationObserver(avoidFooter).observe(topLink, {attributeFilter:['data-short-page']});
+    window.addEventListener('resize', avoidFooter);
+    avoidFooter();
+  }
+</script>
+<style>
+  #font-picker {
+    --edge:max(24px,env(safe-area-inset-right));
+    --bottom:calc(24px + env(safe-area-inset-bottom));
+    position:fixed; right:var(--edge); bottom:var(--bottom); z-index:12;
+    color:var(--heading); font:500 14px/1.4 var(--body);
+  }
+  #font-picker[hidden], form[hidden] {display:none}
+  button {margin:0; padding:0; border:none; background:transparent; color:var(--primary); font:inherit}
+  .trigger {
+    position:relative; display:grid; place-items:center; width:42px; height:42px; border-radius:50%;
+  }
+  .trigger img {
+    position:absolute; width:56px; height:56px; max-width:none; object-fit:contain;
+    pointer-events:none; filter:drop-shadow(0 2px 3px #203c661a);
+  }
+  @media (max-width:600px) {
+    .trigger img {width:48px; height:48px}
+  }
+  .trigger::before {content:""; position:absolute; inset:-2px; border-radius:50%}
+  .trigger[aria-expanded=true] {background:var(--primary); color:white; border-color:var(--primary)}
+  form {
+    position:absolute; inset:auto 0 52px auto; padding:10px 10px 4px;
+    width:min(218px,calc(100vw - 2 * var(--edge))); max-height:calc(100dvh - var(--bottom) - 68px);
+    overflow:auto; overscroll-behavior:contain; border-radius:16px;
+    background:linear-gradient(158deg,#f2f6ff,white 35%); border:1px solid #dce6f4;
+    box-shadow:0 10px 32px #1e39681a,0 2px 6px #1e396809;
+  }
+  .close {
+    position:absolute;top:5px;right:8px;display:grid;place-items:center;
+    width:24px;height:24px;border-radius:50%;background:#eaf0f999;color:#516a90;
+  }
+  fieldset {margin:0;padding:0;border:0;min-width:0}
+  fieldset + fieldset {margin-top:7px}
+  legend {padding:0 2px;margin-bottom:4px;color:#506482;font-size:12px;font-weight:600}
+  .choices {display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;border-radius:8px;background:#f0f3f9}
+  label {
+    position:relative;display:flex;align-items:center;border-radius:6px;cursor:pointer;
+    justify-content:center;padding:0 3px;min-height:24px;color:var(--text);font-size:12px;font-weight:550;
+  }
+  .g5 .choices {grid-template-columns:.78fr 1.15fr 1fr}
+  .g4 .g4-v2 {font-family:'Newsreader Body',Georgia,serif;font-variation-settings:"opsz" 15.5;transform:translateY(1px)}
+  .g5 .name {font:italic 450 12px/1.35 var(--prose-font)}
+  .g5 .g5-v1 {font-family:Lora,Georgia,serif}
+  .g5 .g5-v2 {font-family:Literata,Georgia,serif}
+  .g5 .g5-follow {font-variation-settings:var(--prose-axes)}
+  input {position:absolute;width:1px;height:1px;margin:0;opacity:0}
+  label:has(:checked) {color:#2358a7;background:white;box-shadow:0 1px 3px #20386718,0 0 0 1px #adc6ec}
+  .reset {
+    display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:3px;padding:4px 0 2px;
+    color:#637794;font-size:12px;font-weight:500;
+  }
+  .reset svg {width:13px;height:13px}
+  button:focus-visible,label:has(:focus-visible) {outline:2px solid var(--link);outline-offset:2px}
+  @media (hover:hover) and (pointer:fine) {
+    .trigger[aria-expanded=false]:hover,.close:hover {background:#eaf2fc;color:var(--link-hover)}
+    label:not(:has(:checked)):hover {background:#f4f8fe;color:var(--primary)}
+    .reset:hover {color:var(--primary)}
+  }
+  #font-picker label:active,.trigger[aria-expanded=false]:active,.close:active {background:#dae9fa;color:var(--link-hover)}
+  .reset:active {color:var(--link-hover)}
+  @media (max-width:850px) {
+    #font-picker {--edge:max(6px,env(safe-area-inset-right));top:1px;bottom:auto}
+    .trigger {width:40px;height:36px}
+    .trigger img {width:36px;height:36px}
+    .trigger::before {display:none}
+    #font-picker .trigger {transform:none}
+    form {inset:calc(100% + 6px) 0 auto auto;max-height:calc(100dvh - 90px)}
+  }
+  @media (width < 520px) {
+    #font-picker {top:37px}
+  }
+  @media (580px <= width <= 850px) {
+    .trigger {height:44px}
+    .trigger img {width:42px;height:42px}
+  }
+  #font-picker[data-near-footer] {--bottom:calc(112px + env(safe-area-inset-bottom))}
+  @media (pointer:coarse) {
+    label,.reset {min-height:44px}
+    .g4 legend {line-height:30px}
+    .close {top:11px;right:13px}
+    .close::before {content:"";position:absolute;inset:-10px}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    label,button {transition:background-color 180ms ease-out,color 180ms ease-out,transform 180ms ease-out}
+    label:active,button:active {transition-duration:90ms}
+    form {transition:opacity 180ms ease-out,transform 180ms ease-out,display 180ms allow-discrete}
+    form[hidden] {opacity:0;transform:translateY(4px);pointer-events:none;transition-duration:140ms}
+    @starting-style {
+      form:not([hidden]) {opacity:0;transform:translateY(6px)}
+    }
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .trigger[aria-expanded=false]:hover {transform:translateY(-2px)}
+    .trigger[aria-expanded=false]:active {transform:translateY(-1px)}
+  }
+  @media print {#font-picker {display:none}}
+</style>

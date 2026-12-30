@@ -1,0 +1,203 @@
+---
+import ResearchLab from './ResearchLab.astro';
+import {research} from '../../lib/data';
+
+import ModelsIcon from '../../assets/research/models.svg';
+import AgentsIcon from '../../assets/research/agents.svg';
+import ManufacturingIcon from '../../assets/research/manufacturing.svg';
+
+const topicIcons = [ModelsIcon, AgentsIcon, ManufacturingIcon];
+const questions = [
+  'learn autonomously from interaction?',
+  'turn experience into knowledge and skills?',
+  'improve the way they learn?',
+  'evolve beyond their initial capabilities?',
+];
+---
+<section id="research">
+  <h2>Research</h2>
+  <p>My research focuses on <strong>multimodal AI</strong>, with a long-term vision of <strong>general intelligence</strong>.</p>
+  <div class="research-demo">
+    <button type="button" class="research-question" disabled aria-pressed="false">
+      <span aria-hidden="true">🔎</span>
+      <span class="static-question">How can multimodal agents <b>learn autonomously and continually evolve</b> through interaction with the world?</span>
+      <span class="dynamic-question" aria-hidden="true">
+        <span>How can multimodal agents <b data-phrases={JSON.stringify(questions)}>{questions[0]}</b></span>
+      </span>
+    </button>
+    <ResearchLab/>
+  </div>
+  {research.map((r,i)=>{
+    const Icon = topicIcons[i];
+    return <div class="topic">
+      {Icon && <Icon aria-hidden="true" />}
+      <h3>{r.name}</h3>
+      <div class="keywords">
+        {r.groups.map(group => (
+          <span class="keyword-group"><span class="terms">
+            {group.split(' · ').map(term => <span class="term">{term}</span>)}
+          </span></span>
+        ))}
+      </div>
+    </div>
+  })}
+</section>
+
+<script>
+  const bubble = document.querySelector<HTMLButtonElement>('.research-question');
+  const text = bubble?.querySelector<HTMLElement>('[data-phrases]');
+  if (bubble && text) {
+    const phrases: string[] = JSON.parse(text.dataset.phrases!);
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let timer: number;
+    const lab = document.getElementById('researchLab');
+    const notifyLab = () => bubble.dispatchEvent(new Event('questionchange'));
+
+    const showOverview = () => {
+      clearTimeout(timer);
+      if (bubble.classList.contains('typing')) {
+        bubble.classList.remove('typing');
+        notifyLab();
+      }
+      bubble.setAttribute('aria-pressed', 'false');
+      bubble.title = motion.matches ? '' : 'Play research questions';
+    };
+
+    const typeQuestion = (index: number) => {
+      const phrase = phrases[index];
+      let length = 0;
+      bubble.classList.add('typing');
+      const erase = () => {
+        text.textContent = phrase.slice(0, --length);
+        if (length > 0) timer = window.setTimeout(erase, 30);
+        else if (index + 1 < phrases.length) timer = window.setTimeout(() => typeQuestion(index + 1), 240);
+        else showOverview();
+      };
+      const type = () => {
+        text.textContent = phrase.slice(0, ++length);
+        if (length < phrase.length) {
+          timer = window.setTimeout(type, 70);
+        } else {
+          timer = window.setTimeout(erase, 2000);
+        }
+      };
+      type();
+    };
+
+    const play = () => {
+      if (motion.matches || document.hidden || bubble.classList.contains('typing')) return;
+      clearTimeout(timer);
+
+      bubble.setAttribute('aria-pressed', 'true');
+      bubble.title = 'Show full question';
+      typeQuestion(0);
+      notifyLab();
+    };
+    const sync = () => {
+      bubble.disabled = motion.matches;
+      showOverview();
+    };
+    bubble.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') play();
+    });
+    bubble.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') showOverview();
+    });
+    lab?.addEventListener('questionstop', showOverview);
+    bubble.addEventListener('click', () => {
+      if (bubble.classList.contains('typing')) showOverview();
+      else play();
+    });
+    motion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) showOverview();
+    }).observe(bubble);
+    sync();
+  }
+</script>
+
+<style>
+  #research { --lab-gap: 20px; --topic-padding: 12px; }
+  #research > p { text-wrap: pretty; margin-bottom: 16px; }
+  .research-demo { width: fit-content; max-width: 100%; }
+  #research .research-question {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px;
+    width: 100%;
+    margin-inline: 0;
+    padding: 4px 12px;
+    border: 0;
+    text-align: left;
+    border-radius: 14px 14px 14px 0;
+    background: linear-gradient(100deg, var(--question-start), var(--question-end));
+    color: var(--text);
+    font: 450 var(--prose-size)/1.65 var(--body);
+    letter-spacing: .005em;
+  }
+  .research-question:enabled { cursor: pointer; }
+  .research-question:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  .static-question, .dynamic-question { grid-area: 1 / 2; }
+  .dynamic-question, .typing .static-question { opacity: 0; }
+  .typing .dynamic-question { opacity: 1; }
+  .static-question b, .dynamic-question b { color: var(--highlight-ink); font-weight: 650; }
+  .research-question span { text-wrap: wrap; }
+  .research-question::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    border-top: 5px solid var(--question-start);
+    border-right: 7px solid transparent;
+  }
+  .research-question + :global(#researchLab) {
+    margin-top: var(--lab-gap);
+    margin-bottom: calc(var(--lab-gap) - var(--topic-padding));
+  }
+  .topic {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 4px;
+    padding-block: var(--topic-padding);
+  }
+  .topic svg { grid-row: span 2; }
+  .topic h3 { margin: 0; text-wrap: balance; }
+  .topic:last-child { border-bottom: none; padding-bottom: 0; }
+
+  /* Keep separators in the gaps so wrapping clips them at the start of a line. */
+  .keywords, .terms {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: clip;
+    column-gap: 1.3em;
+  }
+  .terms { column-gap: .8em; }
+  .keyword-group, .term { position: relative; }
+  .keyword-group + .keyword-group::before, .term + .term::before {
+    content: "";
+    position: absolute;
+    top: .5lh;
+    transform: translate(-50%, -50%);
+    left: -.65em;
+    height: .95em;
+    border-left: 1px solid #ccc;
+  }
+  .term + .term::before {
+    content: "·";
+    left: -.4em;
+    height: auto;
+    border: none;
+  }
+  @media (max-width: 850px) {
+    #research { --lab-gap: 18px; }
+    #research > p { margin-bottom: 14px; }
+  }
+  @media (max-width: 640px) {
+    #research { --lab-gap: 16px; --topic-padding: 10px; }
+    .topic { column-gap: 18px; }
+    .topic svg { grid-row: auto; width: 32px; }
+    .keywords { grid-column: 1 / -1; }
+  }
+</style>

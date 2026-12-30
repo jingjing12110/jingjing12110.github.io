@@ -1,0 +1,15 @@
+@font-face { font-family: 'Raleway'; font-style: italic; font-weight: 400 700; font-display: swap; src: url('/fonts/raleway-latin-wght-italic-10.woff2') format('woff2'); }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/raleway-latin-wght-normal.woff2') format('woff2'); }
+:root {
+  --primary: #305d9e;
+  --section-tabs-gap: 18px;
+  --link: #3164aa;
+  --link-hover: #183f82;
+  --text: #34445a;
+  --heading: #1d304e;
+  --ice: #e3f2ff;
+  --lavender: #f0edff;
+  --font: 'Raleway',Arial,sans-serif;
+  --width: 1170px;
+  --sidebar: clamp(220px, 21%, 246px);
+}

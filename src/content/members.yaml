@@ -1,0 +1,20 @@
+# true 显示，false 隐藏。没有有效成员时自动隐藏。
+visible: true
+
+# 分组和人员按文件顺序展示。profile: true 复用 profile.yaml 的姓名与职称。
+Faculty:
+  - profile: true
+    position: ""
+    url: /#about
+
+# 新增成员时复制下方示例并去掉注释。仅 name 必填，photo 从 public 目录起算。
+# Ph.D. Students:
+#   - name: English Name
+#     nameZh: 中文姓名
+#     position: 2027–
+#     research: Multimodal Reasoning
+#     photo: /images/members/example.jpg
+#     url: https://example.org/
+# Alumni:
+#   - name: English Name
+#     position: M.S. 2030 → Next institution

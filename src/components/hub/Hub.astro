@@ -1,0 +1,97 @@
+---
+import CategoryIcon from './CategoryIcon.astro';
+import Timeline from './Timeline.astro';
+import Collection from './Collection.astro';
+import {categories, posts} from '../../lib/hub';
+const listedPosts = posts.filter(post => post.listed !== false);
+const {talks, blogs, ...remaining} = categories;
+const tabs = {all: ['','All'], talks, blogs, ...remaining};
+const emptyMessages: Record<string, string> = {
+  seminars: 'Weekly group seminars will be shared here.',
+  'vibe-coding': 'AI-assisted coding projects and development notes will be shared here.',
+};
+---
+  <section id="hub">
+    <h1 class="page-title">Knowledge Hub</h1>
+    {listedPosts.length ? <>
+      <span class="sr-only" role="status" id="hub-status"></span>
+      <div class="tabs section-tabs" role="group" aria-label="Filter Knowledge Hub">
+        {Object.entries(tabs).map(([key,[,label]])=>
+          <button data-filter={key} aria-pressed={key==='all'} aria-controls={'panel-'+key}>
+            <span aria-hidden="true">
+              <CategoryIcon category={key}/>
+            </span>
+            {label}
+          </button>)}
+      </div>
+      {Object.keys(tabs).map(view=>{
+        const entries = listedPosts.filter(post=>view==='all' || post.category===view);
+        const List = view==='all' ? Timeline : Collection;
+        return <div id={'panel-'+view} data-panel={view} hidden={view!=='all'}>
+          {entries.length ? <List {entries} {view}/> :
+            <p>{emptyMessages[view] ?? 'No entries yet.'}</p>}
+        </div>
+      })}
+      <button class="more" hidden>Show More <span aria-hidden="true">↓</span></button>
+    </> : <p>No entries yet.</p>}
+  </section>
+<script>import '../../scripts/hub';</script>
+<style>
+  #hub { --hub-gap:16px }
+  @media(max-width:850px) {
+    #hub { --hub-gap:14px }
+  }
+  #hub :global([hidden]) { display:none }
+  p,:where(#hub) :global(article) { color:var(--muted-copy) }
+  :where(#hub) :global(article) { display:grid; grid-template-columns:minmax(0,1fr); padding:var(--hub-gap) 0; border-bottom:0; font-size:14px; overflow-wrap:anywhere }
+  #hub :global(article:not([hidden]) ~ article) { border-top:1px solid #e7edf5 }
+  #hub > p, [data-panel] > p { font-family:var(--body); font-size:14px; line-height:25.575px }
+  [data-panel] > p { margin-top:var(--hub-gap); }
+  #hub :global(article[data-category=seminars]) { padding-block:12px }
+  .more { display:block; margin:18px auto }
+  .more span {display:inline-block}
+  #hub .more:focus-visible {outline:2px solid var(--link); outline-offset:2px}
+  #hub .more:is(:focus-visible,:active) {color:var(--link-hover)}
+  @media (hover:hover) and (pointer:fine) {
+    #hub .more:hover {color:var(--link-hover)}
+  }
+  @media (hover:none),(pointer:coarse) {
+    #hub .more:hover {background:#edf4fc}
+  }
+  #hub .more:active {background:#dae9fa}
+  @media (prefers-reduced-motion:no-preference) {
+    .more {transition:color 180ms ease-out,background-color 180ms ease-out}
+    .more:active {transition-duration:90ms}
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .more span {transition:transform 180ms ease-out}
+    .more:is(:hover,:focus-visible) span {transform:translateY(2px)}
+    .more:active span {transform:translateY(1px); transition-duration:90ms}
+  }
+  #hub .section-tabs { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin }
+  #hub .section-tabs button { flex:none; white-space:nowrap }
+  @media(max-width:600px){
+    .more span {display:inline-block}
+  #hub .more:focus-visible {outline:2px solid var(--link); outline-offset:2px}
+  #hub .more:is(:focus-visible,:active) {color:var(--link-hover)}
+  @media (hover:hover) and (pointer:fine) {
+    #hub .more:hover {color:var(--link-hover)}
+  }
+  @media (hover:none),(pointer:coarse) {
+    #hub .more:hover {background:#edf4fc}
+  }
+  #hub .more:active {background:#dae9fa}
+  @media (prefers-reduced-motion:no-preference) {
+    .more {transition:color 180ms ease-out,background-color 180ms ease-out}
+    .more:active {transition-duration:90ms}
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .more span {transition:transform 180ms ease-out}
+    .more:is(:hover,:focus-visible) span {transform:translateY(2px)}
+    .more:active span {transform:translateY(1px); transition-duration:90ms}
+  }
+  #hub .section-tabs { gap:12px; justify-content:space-between }
+    #hub .section-tabs button { letter-spacing:.13px }
+    #hub .section-tabs button span[aria-hidden] { display:none }
+  }
+</style>

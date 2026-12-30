@@ -1,0 +1,19 @@
+{
+  "name": "jingjing12110.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal academic homepage of Jingjing Jiang",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^6.0.0",
+    "yaml": "^2.8.1"
+  }
+}

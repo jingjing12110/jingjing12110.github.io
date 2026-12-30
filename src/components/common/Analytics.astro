@@ -1,0 +1,7 @@
+---
+import tracker from '../../scripts/analytics.js?raw';
+
+const websiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID?.trim();
+const enabled = import.meta.env.PROD && websiteId && Astro.site;
+---
+{enabled && <script is:inline data-site={Astro.site?.origin} data-id={websiteId} set:html={tracker}></script>}

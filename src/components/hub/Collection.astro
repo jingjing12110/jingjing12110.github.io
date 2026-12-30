@@ -1,0 +1,14 @@
+---
+import EntryContent from './EntryContent.astro';
+const {entries,view} = Astro.props;
+---
+<div class="entries">
+  {entries.map(post=>(
+    <article data-category={post.category} data-hub-title={post.title}>
+      <EntryContent {post} {view}/>
+    </article>
+  ))}
+</div>
+<style>
+  .entries > article:first-child { padding-top:var(--hub-gap); }
+</style>

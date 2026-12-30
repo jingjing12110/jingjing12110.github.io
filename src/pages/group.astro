@@ -1,0 +1,159 @@
+---
+import {researchGroup} from '../lib/structuredData';
+import Layout from '../layouts/BaseLayout.astro';
+import {profile, members, projects, collaborators} from '../lib/data';
+const hasStudents = members.some(({heading}) => /\bstudents?\b/i.test(heading));
+const faculty = {name: profile.name, nameZh: profile.nameZh, position: profile.position};
+const shortName = profile.group.replace(' Research Group', '');
+---
+<Layout
+  structuredData={researchGroup(Astro.site)}
+  title={`${profile.group} | ${profile.affiliation}`}
+  description={`${shortName} is a research group at ${profile.affiliation} led by ${profile.name}, dedicated to multimodal intelligence, self-evolving agents, and advanced manufacturing.`}
+>
+  <section id="group" aria-labelledby="group-name">
+    <div class="group-heading">
+      <img src="/images/branding/logo.svg" width="64" height="49" alt=""/>
+      <h1 id="group-name" class="page-title">{profile.group}</h1>
+      <p class="tagline"><em>Towards Self-Evolving Multimodal Intelligence</em></p>
+    </div>
+
+    <p>Welcome to <strong>{shortName}</strong>, a research group at {profile.affiliation} dedicated to fundamental research in multimodal artificial intelligence. Our long-term vision is to build intelligent systems that learn autonomously and continually evolve through interaction with the world, as illustrated in <a class="highlight-link" href="/#researchLab"><span class="demo-title">Envisioning Self-Evolving Agents</span></a>. We also explore interdisciplinary applications of multimodal AI, with a current focus on advanced manufacturing.</p>
+  </section>
+  {members.length > 0 && <section id="members">
+    <h2>Members</h2>
+    {members.map(({heading, items}) => <div class="subgroup">
+      <h3>{heading}</h3>
+      <div class:list={{grid: heading !== 'Faculty' && heading !== 'Alumni'}}>
+        {items.map(entry => {
+          const person = entry.profile ? {...faculty, ...entry} : entry;
+          const Name = person.url ? 'a' : 'span';
+          return <div class="member">
+            {person.photo && <img src={person.photo} alt="" loading="lazy"/>}
+            <div>
+              <Name class:list={["person", {"highlight-link": person.url}]} href={person.url}>{person.name}{person.nameZh && <> (<span class="cn-name" lang="zh-Hans">{person.nameZh}</span>)</>}</Name>
+              {person.position && <span class="position">{person.position}</span>}
+              {person.research && <div>{person.research}</div>}
+            </div>
+          </div>;
+        })}
+      </div>
+    </div>)}
+    {!hasStudents && <p class="group-note"><span aria-hidden="true">🌱</span> <em>Our group is taking shape.</em></p>}
+  </section>}
+
+  {projects.length > 0 && <section id="research-projects">
+    <h2>Research Projects</h2>
+    {projects.map(project => <div class="project">
+      {project.period && <span>{project.period}</span>}
+      <div>
+        <strong>{project.title}</strong>
+        <div>{[project.agency, project.program, project.role].filter(Boolean).join(' · ')}</div>
+        {(project.description || project.grant || project.url) && <details>
+          <summary>Details</summary>
+          {project.grant && <p>Grant No. {project.grant}</p>}
+          {project.description && <p>{project.description}</p>}
+          {project.url && <a class="details-link" href={project.url} aria-label={`Project details for ${project.title}`}><span aria-hidden="true">〔</span>Details<span aria-hidden="true">〕</span></a>}
+        </details>}
+      </div>
+    </div>)}
+  </section>}
+
+  {collaborators.length > 0 && <section id="collaborators">
+    <h2>Collaborators</h2>
+    {collaborators.map(({heading, items}) => <div class="subgroup">
+      {(collaborators.length > 1 || heading !== 'Academic Collaborators') && <h3>{heading}</h3>}
+      <ul class="grid" aria-label={heading}>
+        {items.map(person => <li>
+          {person.url ? <a class="person highlight-link" href={person.url}>{person.name}</a> : <strong class="person">{person.name}</strong>}
+          {person.affiliation}
+        </li>)}
+      </ul>
+    </div>)}
+  </section>}
+</Layout>
+
+<style>
+  #group > p { text-wrap: pretty }
+  #members .subgroup h3 { margin: 0 0 8px }
+  #members .subgroup .member { margin-top: 5px }
+  #group .demo-title { font-weight: 600; font-variation-settings: "wght" 600 }
+  #group p { margin: 0 0 15px }
+  .group-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    margin-bottom: 18px;
+  }
+  /* Compensate for SVG padding to align the mark with the title top and tagline baseline. */
+  .group-heading img { grid-row: span 2; align-self: center; object-fit: contain; margin: 0 0 1px }
+  #group-name { display: block; margin: 0; font-size: 27px; text-wrap: balance }
+  #group-name::after { content: none }
+  @media (max-width: 850px) {
+    #group-name { font-size: 26px }
+    .group-heading { margin-bottom: 16px }
+  }
+  #group .tagline { margin: 0; color: #48658d; line-height: 1.4; text-wrap: balance }
+  /* The sidebar moves alongside the heading at 851px. */
+  @media (min-width: 851px) and (max-width: 900px) {
+    #group .tagline { font-size: 15px }
+  }
+  @media (max-width: 600px) {
+    .group-heading {
+      grid-template-columns: 34px auto;
+      justify-content: center;
+      align-items: center;
+      gap: 4px 8px;
+    }
+    .group-heading img { grid-row: auto; margin: 0; width: 34px; height: 26px }
+    #group-name { font-size: clamp(20px, 7.5vw - 4px, 23px) }
+    #group .tagline { grid-column: 1 / -1; text-align: center; font-size: 14px }
+  }
+  @media (min-width: 390px) and (max-width: 600px) { #group-name { font-size: 24px } }
+  #group strong { font-weight: 600; color: var(--heading) }
+  #group ul { padding-left: 1.35em; margin-top: -8px }
+  #group li + li { margin-top: 6px }
+  #group li::marker { color: var(--link) }
+  .subgroup + .subgroup, .project + .project { margin-top: 18px }
+  .member { display: flex; align-items: center; gap: 14px; margin: 9px 0 14px }
+  .member > div, .project > div, #collaborators li { min-width: 0; overflow-wrap: anywhere }
+  .member img { flex: none; width: 90px; aspect-ratio: 1; object-fit: cover; border-radius: 8px }
+  .project { display: grid; grid-template-columns: 7em 1fr; gap: 12px }
+  .project > div:only-child { grid-column: 1 / -1 }
+  .project > span, summary { color: var(--link) }
+  summary { cursor: pointer; width: fit-content }
+  @media (max-width: 600px) { .project { grid-template-columns: 1fr; gap: 2px } }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+    max-width: 780px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  #collaborators li, #members .position {
+    color: #586980;
+    font-size: 14px;
+    font-weight: 450;
+  }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr } }
+  #members .group-note {
+    margin: 16px 0 0;
+    color: var(--muted-copy);
+    font-size: 14px;
+  }
+  @media (max-width: 850px) { #members .group-note { margin-top: 14px } }
+  #collaborators .person { font-size: 15.5px }
+  #collaborators .person, #members .person { font-weight: 600 }
+  #collaborators strong.person, #members span.person { color: var(--heading) }
+  #collaborators a.person:not(:hover,:focus-visible), #members a.person:not(:hover,:focus-visible) { color: var(--link) }
+  #collaborators .person { display: block; width: fit-content }
+  .grid .position { display: block }
+  .grid .position::before { content: none }
+  .position::before { content: " · " }
+  @media (max-width: 480px) {
+    .position { display: block }
+    .position::before { content: none }
+  }
+</style>

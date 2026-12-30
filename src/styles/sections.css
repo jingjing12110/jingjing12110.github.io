@@ -1,0 +1,164 @@
+:root {
+  --copy-size:15.5px;
+  --item-size:16px;
+  --meta-size:14px;
+  --resource-size:13px;
+  --resource-bg:#eaf2fc;
+  --subhead-size:17.5px;
+  --muted-copy:#596b82;
+  --venue-ink:#495466;
+  --highlight-ink:#a94b2c;
+  --hairline:#dfe5f0;
+  --hover-surface:#f4f8fe;
+  --section-space:32px;
+  --paragraph-space:12px;
+  --row-radius:6px;
+  --ease-time:180ms;
+}
+@media (max-width:850px) {
+  :root {--section-space:28px}
+}
+main > div > section {margin-bottom:var(--section-space)}
+/* The footer owns the final gap. Account for padding on the last visible row. */
+main > div {--footer-gap:calc(var(--section-space) + 4px - var(--last-row-padding, 4px))}
+/* Keep the footer beyond the Publications view, even for a single result. */
+#publications {min-height:100vh; min-height:100dvh}
+main > div > section:not(:has(~ section)) {margin-bottom:0}
+main > div:has(#publications:not(.show-all) article:not([hidden])) {--last-row-padding:16px}
+main > div:has(#hub [data-panel]:not([hidden]) article:not([hidden])):not(:has(#hub .more:not([hidden]))) {
+  --last-row-padding:16px;
+}
+@media (max-width:850px) {
+  main > div:has(#hub [data-panel]:not([hidden]) article:not([hidden])):not(:has(#hub .more:not([hidden]))) {
+    --last-row-padding:14px;
+  }
+}
+html main :is(#about > p:first-child,#research > p,#group > p,#group ul,.join-us) {
+  color:var(--text);font:450 var(--copy-size)/1.65 var(--body);letter-spacing:.005em;
+}
+#about > p:first-child,#research > p,#group > p,#group ul,.join-us p {margin-block:0 var(--paragraph-space)}
+#group ul {margin-top:0}
+.join-us > strong {display:inline-block;margin-bottom:var(--paragraph-space)}
+html main :is(#research,#members,.join-us) > :is(h1,h2) {margin-bottom:16px}
+html main :is(#news,#publications,#hub) > :is(h1,h2) {margin-bottom:10px}
+@media (max-width:850px) {
+  html main :is(#research,#members,.join-us) > :is(h1,h2) {margin-bottom:14px}
+  html main :is(#news,#publications,#hub) > :is(h1,h2) {margin-bottom:8px}
+}
+/* G3a C keeps the existing line boxes and tracking. */
+html main :is(.join-us h3,#research .topic h3,.detail-copy h3) {
+  font-weight:600;font-size:var(--subhead-size);line-height:24.3px;letter-spacing:-.09px;color:var(--heading);
+}
+html main #members .subgroup h3 {
+  font-weight:600;font-size:var(--subhead-size);line-height:22.95px;letter-spacing:-.085px;color:var(--heading);
+}
+#research .keywords {font-size:var(--meta-size);line-height:1.55}
+#news .event time {text-transform:none;line-height:20.8px;letter-spacing:.13px}
+#news .award,#paper-detail .award {letter-spacing:0;word-spacing:0;font-variation-settings:normal}
+#news .award,#paper-detail .award,#publications .venue span,#hub .featured {
+  color:var(--highlight-ink);
+  font-family:'Raleway',Arial,sans-serif;
+  font-style:normal;
+  font-weight:600;
+}
+#publications #list article,#hub article {color:var(--muted-copy);font:450 var(--meta-size)/1.5 var(--authors)}
+#publications #list article h3,#hub article .title {
+  color:var(--heading);font:600 var(--item-size)/1.35 var(--titles);letter-spacing:-.005em;
+}
+/* Hub categories share the list title line height and retain their own tracking. */
+#hub [data-panel] article h3.title {
+  font-size:var(--item-size);letter-spacing:-.0875px;
+}
+#publications:not(.show-all) #list article:has(.media img[data-cycle]) h3 {
+  font-size:15.5px;line-height:21px;letter-spacing:-.075px;
+}
+#publications.show-all #list article h3 {font-size:15px;line-height:19.5px;letter-spacing:-.07px}
+@media (max-width:850px) {
+  #publications.show-all #list article h3 {line-height:20px}
+}
+/* Set the line box on the container of the inline paper metadata. */
+@media (width > 850px) {
+  #publications.show-all #list article > div:has(> .paper-authors) {line-height:20px}
+  #publications.show-all #list :is(.paper-authors, .contribution-inline, .venue em, .venue span) {
+    font-size:13.5px;
+  }
+  #publications.show-all #list .contribution-inline sup {line-height:17.5px}
+  #publications.show-all #list .venue span i {font-size:14px}
+}
+#publications #list small {font:600 13px/1.45 var(--labels)}
+#publications #list .venue, #paper-detail .venue {color:var(--venue-ink)}
+:is(#list, #paper-detail) .venue b {color:var(--text)}
+#list :is(.paper-authors sup, .contribution-inline) {color:var(--muted-copy)}
+/* G4c shares the G4b size and retains the original summary spacing. */
+html body main #hub article .summary {
+  font-size:var(--compact-prose-size);
+  line-height:21.7px;
+  letter-spacing:-.07px;
+  word-spacing:.28px;
+}
+.hub-links { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 0 }
+:is(#publications #list footer, .hub-links) a {
+  display:inline-flex; align-items:center; gap:4px; margin:0;
+  font:550 var(--resource-size)/20px var(--actions); letter-spacing:.015em;
+  padding:0 7px; vertical-align:middle; white-space:nowrap; border-radius:5px;
+}
+:is(#publications #list footer, .hub-links) svg { width:13px; height:13px; flex:none; }
+/* Project and the News preprint link share the blue palette. */
+:is(#publications #list footer, .hub-links) a:is([data-resource="Code"],[data-resource="GitHub"]) {
+  --resource-ink:#246854; --resource-bg:#e8f6ef; --resource-hover:#d9efe5; --resource-active:#cde8db;
+}
+:is(#publications #list footer, .hub-links) a:is([data-resource="Paper"],[data-resource="Website"],[data-resource="Demo"]) {
+  --resource-ink:#6949a0; --resource-bg:#f3efff; --resource-hover:#e9e1fc; --resource-active:#dfd3f8;
+}
+:is(#publications #list footer, .hub-links) a[data-resource="Dataset"] {
+  --resource-ink:#146a7e; --resource-bg:#e7f5f8; --resource-hover:#d7edf2; --resource-active:#c8e6ed;
+}
+:is(#publications #list footer, .hub-links) a[data-resource="Slides"] {
+  --resource-ink:#526681; --resource-bg:#eef3fa; --resource-hover:#e2ebf6; --resource-active:#dce7f5;
+}
+:is(#publications #list footer a, .hub-links a, #news a.preprint) {
+  color:var(--resource-ink,var(--primary)); background-color:var(--resource-bg);
+  text-decoration:none; transition:none;
+}
+@media (hover:hover) and (pointer:fine) {
+  :is(#publications #list footer a, .hub-links a, #news a.preprint):hover {
+    background-color:var(--resource-hover,#dae9fa);
+  }
+}
+:is(#publications #list footer a, .hub-links a, #news a.preprint):focus-visible {
+  background-color:var(--resource-hover,#dae9fa);
+  outline:2px solid var(--link); outline-offset:2px;
+}
+:is(#publications #list footer a, .hub-links a, #news a.preprint):active {
+  background-color:var(--resource-active,#cddef5);
+}
+@media (prefers-reduced-motion:no-preference) {
+  :is(#publications #list footer a, .hub-links a, #news a.preprint) {
+    transition:background-color 180ms ease-out;
+  }
+  :is(#publications #list footer a, .hub-links a, #news a.preprint):active { transition-duration:90ms }
+}
+@media (max-width:850px) {
+  :root {--resource-size:13.5px}
+  :is(#publications #list footer, .hub-links) a {
+    letter-spacing:.195px;
+    min-height:42px; padding-inline:4px; border-block:8px solid transparent;
+    border-radius:5px / 13px; background-clip:padding-box;
+  }
+}
+#publications.show-all #list article::before {background:var(--hover-surface);border-radius:var(--row-radius)}
+#hub article:not([hidden]) ~ article,#publications:not(.show-all) #list article:not([hidden]) ~ article,.site-footer {border-top-color:var(--hairline)}
+#hub article {position:relative;isolation:isolate}
+#hub article::before {content:"";pointer-events:none;position:absolute;inset:3px -9px;z-index:-1;opacity:0;border-radius:var(--row-radius);background:var(--hover-surface)}
+#hub article:has(a:focus-visible)::before {opacity:1}
+@media (hover:hover) and (pointer:fine) {
+  #hub article:hover::before {opacity:1}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #hub article::before {transition:opacity 180ms ease-out}
+  main :is(a,.event time) {transition:color var(--ease-time),background-color var(--ease-time),filter var(--ease-time)}
+}
+
+:is(#list .paper-authors, #paper-detail .authors) strong {
+  color:var(--heading); font-weight:600; text-decoration:none;
+}

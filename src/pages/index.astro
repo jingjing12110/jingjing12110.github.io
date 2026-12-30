@@ -1,0 +1,19 @@
+---
+import {profilePage} from '../lib/structuredData';
+import Layout from '../layouts/BaseLayout.astro';
+import {Content as About} from '../content/about.md';
+import Research from '../components/home/Research.astro';
+import News from '../components/home/News.astro';
+import Publications from '../components/home/Publications.astro';
+import {profile} from '../lib/data';
+---
+<Layout
+  structuredData={profilePage(Astro.site)}
+  title={`${profile.name} (${profile.nameZh}) | ${profile.affiliation}`}
+  description={`${profile.name} (${profile.nameZh}) is an ${profile.position} at ${profile.affiliation} working on large multimodal models, multimodal agents, and multimodal AI for advanced manufacturing.`}
+>
+  <section id="about" aria-label="About me"><About/></section>
+  <Research/>
+  <News/>
+  <Publications/>
+</Layout>

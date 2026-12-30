@@ -1,0 +1,6 @@
+---
+import CategoryIcon from './CategoryIcon.astro';
+import {categories} from '../../lib/hub';
+const {category} = Astro.props;
+---
+<span class="category-icon" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;vertical-align:-3px;margin-right:7px" role="img" aria-label={categories[category][2]}><CategoryIcon {category} size={18}/></span>

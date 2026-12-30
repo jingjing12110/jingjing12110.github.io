@@ -1,0 +1,34 @@
+---
+import '../../styles/research-lab.css';
+---
+<div id="researchLab" class="intro" role="group" aria-label="Interactive robot grasping and gripper redesign demo" aria-describedby="labDescription">
+  <span id="labDescription" hidden>This animated example shows how an agent uses vision and touch to detect slipping, tests possible causes in simulation, and changes the shape and texture of its gripper pads.</span>
+  <div id="labScene">
+    <div id="labIntro">
+      <strong>Envisioning Self-Evolving Agents</strong>
+      <span>A robot learns from experience, tests new ideas, and redesigns its own tools.</span>
+      <img src="/research-lab/lab-assets/miniature-ai-lab.webp" alt="" width="1672" height="941" loading="lazy" />
+    </div>
+  <div id="labStage">
+    <div id="labTop"><span><span id="labMode">Guided Tour</span> <span aria-hidden="true"> / </span> Interactive demo</span><div id="labActions"><button id="labFull">Full screen</button><a id="labSolo" href="/research-lab/Lab.html" target="_blank" rel="noopener" title="Open current timeline in a new tab">New tab ↗</a></div><button id="labClose" aria-label="Close and return to preview"><span id="labReturn">Preview</span> <span aria-hidden="true">×</span></button></div>
+    <iframe id="labFrame" title="A robot tests and redesigns its gripper after a failed grasp" data-src="/research-lab/Lab.html#inline" tabindex="-1"></iframe>
+    <video hidden muted playsinline controls preload="none" aria-label="Robot grasping and redesign demonstration" id="labMovie" poster="/research-lab/lab-assets/steady.webp"></video></div>
+<div id="labRecovery"><span role="status" id="labNotice"></span><button hidden id="labAlt"></button><button id="labStart" aria-live="polite">Load 3D preview</button>
+  </div>
+  <button id="labOrbit" aria-pressed="false" title="Pause and inspect this moment in 3D"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm0 20V12L3 7m9 5 9-5"/></svg><span>3D</span></button>
+  <button id="labExpand" aria-label="Expand current scene" title="Continue this moment in Guided Tour"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+  <div id="labCaption">Fit the lightest matching part without damage.</div>
+  </div>
+  <div id="labTrack"><input id="labSeek" type="range" min="0" max="66" step=".05" value="0" aria-label="Preview timeline"></div>
+  <div id="labDock">
+    <button id="labPlay" aria-label="Play" title="Play or pause preview"><svg viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z"/></svg></button>
+    <div id="labChapters" role="group" aria-label="Go to chapter">
+      <button data-act="0" title="Understand the task using vision and weight measurements" aria-label="Understand the task using vision and weight measurements" aria-current="step">Understand</button>
+      <button data-act="1" title="Learn why a stronger grip risks damaging the part" aria-label="Learn why a stronger grip risks damaging the part">Learn</button>
+      <button data-act="2" title="Evolve the gripper design through simulation and physical tests" aria-label="Evolve the gripper design through simulation and physical tests">Evolve</button>
+    </div>
+    <span id="labTime">0:00 / 1:06</span><div id="labLinks"><button id="labExplore">Explore Demo <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
+  </div>
+</div>
+
+<script src="../../scripts/research-lab.js"></script>

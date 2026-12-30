@@ -1,0 +1,21 @@
+# true 显示，false 隐藏。没有有效合作者时自动隐藏。
+visible: false
+
+# 按 surname 英文字母排序。仅 name 必填，未填 surname 时按姓名最后一个词排序。
+Academic Collaborators:
+  - name: Jun Luo
+    affiliation: Nanyang Technological University
+    url: https://personal.ntu.edu.sg/junluo/
+  - name: Chao Ma
+    affiliation: Shanghai Jiao Tong University
+    url: https://vision.sjtu.edu.cn/
+  - name: Hanwang Zhang
+    affiliation: Nanyang Technological University
+    url: https://dr.ntu.edu.sg/entities/person/Zhang-Hanwang
+  - name: Nanning Zheng
+    affiliation: Xi’an Jiaotong University
+    url: https://faculty.xjtu.edu.cn/nnzheng/zh_CN/index.htm
+
+# Industry Partners:
+#   - name: Company name
+#     url: https://example.org/

@@ -1,0 +1,84 @@
+---
+import HubResources from '../../components/hub/Resources.astro';
+import {profile} from '../../lib/data';
+import {indexable} from '../../lib/visibility';
+import Layout from '../../layouts/BaseLayout.astro';
+import {posts} from '../../lib/hub';
+export function getStaticPaths(){
+  return posts.filter(post=>!post.external).map(post=>({params:{slug:post.slug},props:post}));
+}
+const {Content,title,date,example,links,author,topics,slug}=Astro.props;
+const category = slug.split('/')[0];
+const backUrl = posts.some(post => post.category === category && post.listed !== false)
+  ? '/hub/?category=' + category : '/hub/';
+const project = slug.startsWith('vibe-coding/');
+const published = new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(date));
+---
+<Layout
+  noindex={!indexable(Astro.props)}
+  title={`${title} | ${profile.name}`}
+  description={Astro.props.summary || title}
+  type="article"
+>
+  {project ? <div class="notes">
+    <a class="back" href={backUrl}><span aria-hidden="true">←</span> Knowledge Hub</a>
+    <h1 class="page-title detail-heading">{title}</h1>
+    <div class="byline">{author && author+' · '}<time datetime={date}>{published}</time>{example && " · Example"}</div>
+    <div class="tags">{topics?.map(topic=><span>{topic}</span>)}</div>
+    <div class="prose detail-copy"><Content/></div>
+    <HubResources links={links}/>
+  </div> : <Fragment>
+  <a class="back" href={backUrl}><span aria-hidden="true">←</span> Knowledge Hub</a>
+  <h1 class="page-title detail-heading">{title}</h1>
+  <time>{date}</time>{example && " · Example"}
+  <div class="detail-copy"><Content/></div>
+  <HubResources links={links}/>
+  </Fragment>}
+</Layout>
+<script>
+  const back = document.querySelector<HTMLAnchorElement>('a.back')!;
+  const source = document.referrer && new URL(document.referrer);
+  if (source && source.origin === location.origin && source.pathname === '/hub/') {
+    back.href = source.href;
+    back.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || history.length < 2) return;
+      event.preventDefault();
+      history.back();
+    });
+  }
+</script>
+<style>
+  .notes { max-width: 49rem; overflow-wrap:anywhere; text-wrap:pretty }
+  a.back { display:block; width:fit-content; line-height:21px }
+  .notes .back,.byline { font-size:14px }
+  .byline { font-weight:500 }
+  .byline, .byline time, .detail-heading + time { color:var(--muted-copy) }
+  .byline, .byline time { line-height:21px }
+  .byline time { font-size:13.5px }
+  .notes h1 { margin:12px 0 10px; line-height:1.25; text-wrap:balance }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px }
+  .tags span { background:#eef3fa; color:#526681; padding:2px 8px; border-radius:5px; font-size:12.5px; line-height:18px; font-weight:550 }
+  .prose { font-size:var(--prose-size); line-height:23.8px; padding-bottom:12px; margin-bottom:16px; border-bottom:1px solid #dae5f3 }
+  .prose :global(h3) { display:flex; align-items:center; gap:10.8px; margin:28px 0 12px }
+  .prose :global(h3)::after { content:""; flex:1; height:1px; background:#dae5f3 }
+  .prose :global(h4) { margin:20px 0 10px; color:var(--heading); font-size:16px; line-height:20.58px }
+  .prose :global(p) { margin:.65rem 0 }
+  .prose :global(p + p) { margin-top:12px }
+  .prose :global(h3:first-child) { margin-top:24px }
+  .prose :global(strong) { color:var(--heading) }
+  .prose :global(ul) { margin-block:1rem; padding-left:1.25rem }
+  .prose :global(li + li) { margin-top:8px }
+  .prose :global(li)::marker { color:#7196ce }
+  .prose :global(table) { border-collapse:collapse; width:100%; margin:16px 0; font-size:var(--article-table-size); line-height:19.32px }
+  .prose :global(th),.prose :global(td) { padding:7.084px 9.66px; border-bottom:1px solid #dae5f3; text-align:left; vertical-align:top }
+  .prose :global(th) { background:#eef4fc; color:var(--heading) }
+  .prose :global(th:first-child) { width:30% }
+  .prose :global(blockquote) { margin:16px 0; padding:.25rem 1rem; border-left:3px solid var(--primary); background:#f2f7fe; color:var(--heading); font-style:italic }
+  @media(max-width:850px) {
+    .notes h1 { margin-bottom:8px }
+    .prose :global(h3) { margin-top:24px }
+    .prose :global(h3:first-child) { margin-top:20px }
+    .prose :global(h4) { margin-top:18px }
+    .prose :global(table), .prose :global(blockquote) { margin-block:14px }
+  }
+</style>

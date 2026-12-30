@@ -1,0 +1,202 @@
+- id: paper8
+  teaser: /images/publications/teasers/explore.svg
+  title: "Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models"
+  authors: Xinying Yi, Jingjing Jiang, and Chao Ma
+  venue: NeurIPS
+  question: How can VLAs learn from physical feedback at test time?
+  topics: [MLLMs · VLAs]
+  url: https://arxiv.org/abs/2612.12304
+  code: https://github.com/VISION-SJTU/EXPLORE
+  project: https://swilder7.github.io/explore-vla/
+  figure: /images/publications/figures/explore.png
+  year: 2026
+- id: paper9
+  teaser: /images/publications/teasers/drivemind.svg
+  title: More Than Meets the Eye? Uncovering the Reasoning-Planning Disconnect in Training Vision-Language Driving Models
+  authors: Xurui Song∗, Shuo Huai∗, Jingjing Jiang, Jiayi Kong, and Jun Luo
+  venue: NeurIPS
+  question: Does CoT reasoning causally drive planning in VLM-based driving agents?
+  topics: [Reasoning]
+  url: https://arxiv.org/abs/2510.04532
+  figure: /images/publications/figures/drivemind.png
+  code: https://github.com/SONG0257/DriveMind
+  year: 2026
+- id: paper10
+  teaser: /images/publications/teasers/rsat.svg
+  title: Improving Modality Alignment via Multi-Scale and Selective Feature Learning in Reasoning Segmentation
+  authors: Zhongye Liu, Weiliang Zuo, Liguo Liu, and Jingjing Jiang
+  venue: KBS
+  question: How to improve cross-modal alignment in reasoning segmentation?
+  topics: [MLLMs · VLAs]
+  url: https://www.sciencedirect.com/science/article/pii/S0950705126013341
+  figure: /images/publications/figures/rsat.png
+  year: 2026
+- id: paper17
+  title: A Cross-Scenario Survey and Analysis of Self-Evolving Multimodal Agents
+  authors: Jingjing Jiang
+  venue: arXiv
+  question: Why do self-evolution mechanisms transfer well to some scenarios but not others?
+  topics: [Selected, Agents]
+  figure: /images/publications/figures/se-mmagents.png
+  teaser: /images/publications/teasers/se-mmagents.svg
+  arxiv: "2611.14256"
+  github: https://github.com/jingjing12110/SE-MMAgents
+  project: https://jingjing12110.github.io/SE-MMAgents/
+  year: 2026
+- id: paper0
+  title: Co-Reinforcement Learning for Unified Multimodal Understanding and Generation
+  authors: Jingjing Jiang, Chongjie Si, Jun Luo, Hanwang Zhang, and Chao Ma
+  venue: NeurIPS
+  question: How can RL enable understanding and generation to co-evolve?
+  topics: [Selected, MLLMs · VLAs]
+  url: https://arxiv.org/abs/2505.17534
+  code: https://github.com/mm-vl/ULM-R1
+  figure: /images/publications/figures/corl.png
+  teaser: /images/publications/teasers/corl.svg
+  year: 2025
+  award: Spotlight
+- id: paper1
+  title: "Corvid: Improving Multimodal Large Language Models Towards Chain-of-Thought Reasoning"
+  authors: Jingjing Jiang, Chao Ma, Xurui Song, Hanwang Zhang, and Jun Luo
+  venue: ICCV
+  question: How to improve CoT reasoning in open-source MLLMs?
+  topics: [Selected, Reasoning, MLLMs · VLAs]
+  url: https://arxiv.org/abs/2507.07424
+  code: https://github.com/mm-vl/corvid/tree/main/code
+  project: https://mm-vl.github.io/corvid/
+  figure: /images/publications/figures/corvid.png
+  teaser: /images/publications/teasers/corvid.svg
+  year: 2025
+  award: Highlight
+- id: paper11
+  teaser: /images/publications/teasers/cosda.svg
+  title: "COSDA: Covariance Regularized Semantic Data Augmentation for Self-Supervised Visual Representation Learning"
+  authors: Hui Chen, Yongqiang Ma, Jingjing Jiang, and Nanning Zheng
+  venue: KBS
+  question: Can feature covariance guide semantic augmentation?
+  topics: []
+  url: https://www.sciencedirect.com/science/article/pii/S0950705125001273
+  year: 2025
+- id: paper12
+  teaser: /images/publications/teasers/monoa2.svg
+  title: "MonoA²: Adaptive Depth with Augmented Head for Monocular 3D Object Detection"
+  authors: Jinpeng Dong, Sanping Zhou, Yufeng Hu, Yuhao Huang, Jingjing Jiang, Weiliang Zuo, Shitao Chen, and Nanning Zheng
+  venue: PR
+  question: Can depth augmentation improve monocular 3D detection?
+  topics: []
+  url: https://www.sciencedirect.com/science/article/pii/S0031320325010799
+  year: 2026
+- id: paper18
+  teaser: /images/publications/teasers/gaussian.svg
+  title: "Unveiling the Mystery of Weight in Large Foundation Models: Gaussian Distribution Never Fades"
+  authors: Chongjie Si, Jingjing Jiang, and Wei Shen
+  venue: arXiv
+  question: What distributions emerge in foundation model weights?
+  topics: []
+  arxiv: "2501.10661"
+  year: 2025
+- id: paper2
+  teaser: /images/publications/teasers/cib.svg
+  title: "Correlation Information Bottleneck: Towards Adapting Pretrained Multimodal Models for Robust Visual Question Answering"
+  authors: Jingjing Jiang, Ziyi Liu, and Nanning Zheng
+  venue: IJCV
+  question: How can information bottlenecks improve VLM robustness in VQA?
+  topics: [VLMs]
+  url: https://arxiv.org/abs/2209.06954
+  code: https://github.com/jingjing12110/CIB-VQA
+  figure: /images/publications/figures/cib.png
+  year: 2024
+- id: paper13
+  teaser: /images/publications/teasers/ffinet.svg
+  title: "FFINet: Future Feedback Interaction Network for Motion Forecasting"
+  authors: Miao Kang, Shengqi Wang, Sanping Zhou, Ke Ye, Jingjing Jiang, and Nanning Zheng
+  venue: TITS
+  question: How can feedback from predicted futures improve motion forecasting?
+  topics: []
+  url: https://arxiv.org/abs/2311.04512
+  year: 2024
+- id: paper3
+  title: "MixPHM: Redundancy-Aware Parameter-Efficient Tuning for Low-Resource Visual Question Answering"
+  authors: Jingjing Jiang and Nanning Zheng
+  venue: CVPR
+  question: How to efficiently adapt VLMs by reducing redundancy?
+  topics: [Selected, VLMs]
+  arxiv: "2303.01239"
+  url: https://openaccess.thecvf.com/content/CVPR2023/papers/Jiang_MixPHM_Redundancy-Aware_Parameter-Efficient_Tuning_for_Low-Resource_Visual_Question_Answering_CVPR_2023_paper.pdf
+  code: https://github.com/jingjing12110/MixPHM
+  figure: /images/publications/figures/mixphm.png
+  teaser: /images/publications/teasers/mixphm.svg
+  year: 2023
+- id: paper14
+  teaser: /images/publications/teasers/compositions.svg
+  title: Learning to Infer Unseen Single-/Multi-Attribute-Object Compositions with Graph Networks
+  authors: Hui Chen, Jingjing Jiang, and Nanning Zheng
+  venue: TPAMI
+  question: How can GNNs recognize unseen attribute-object compositions?
+  topics: [GNNs]
+  url: https://arxiv.org/abs/2010.14343v3
+  dataset: http://www.aiar.xjtu.edu.cn/info/1015/2751.htm
+  year: 2023
+- id: paper4
+  teaser: /images/publications/teasers/livlr.svg
+  title: "LiVLR: A Lightweight Visual-Linguistic Reasoning Framework for Video Question Answering"
+  authors: Jingjing Jiang, Ziyi Liu, and Nanning Zheng
+  venue: TMM
+  question: How can GNNs fuse multi-grained multimodal features for VideoQA?
+  topics: [GNNs]
+  url: https://arxiv.org/abs/2111.14547
+  code: https://github.com/jingjing12110/LiVLR-VideoQA
+  figure: /images/publications/figures/livlr.png
+  year: 2023
+- id: paper5
+  title: "X-GGM: Graph Generative Modeling for Out-of-Distribution Generalization in Visual Question Answering"
+  authors: Jingjing Jiang, Ziyi Liu, Yifan Liu, Zhixiong Nan, and Nanning Zheng
+  venue: ACM MM
+  question: How can graph generative modeling improve OOD generalization in VQA?
+  topics: [Selected, GNNs]
+  url: https://arxiv.org/abs/2107.11576
+  code: https://github.com/jingjing12110/X-GGM
+  figure: /images/publications/figures/x-ggm.png
+  teaser: /images/publications/teasers/x-ggm.svg
+  year: 2021
+  award: Oral
+- id: paper6
+  teaser: /images/publications/teasers/nao.svg
+  title: Predicting Short-Term Next-Active-Object through Visual Attention and Hand Position
+  authors: Jingjing Jiang, Zhixiong Nan, Hui Chen, Shitao Chen, and Nanning Zheng
+  venue: Neurocomputing
+  question: Which object will a person interact with next?
+  topics: []
+  url: https://www.sciencedirect.com/science/article/pii/S092523122031969X
+  code: https://github.com/jingjing12110/next-active-object-prediction
+  year: 2021
+- id: paper15
+  teaser: /images/publications/teasers/tdattention.svg
+  title: Predicting Task-Driven Attention via Integrating Bottom-Up Stimulus and Top-Down Guidance
+  authors: Zhixiong Nan, Jingjing Jiang, Xiaofeng Gao, Sanping Zhou, Weiliang Zuo, Ping Wei, and Nanning Zheng
+  venue: TIP
+  question: How do tasks shape where people look?
+  topics: []
+  url: https://ieeexplore.ieee.org/document/9547744/
+  code: https://github.com/xjtu-nzx/Predicting-Task-Drivern-Attention
+  year: 2021
+- id: paper16
+  teaser: /images/publications/teasers/joint.svg
+  title: A Joint Object Detection and Semantic Segmentation Model with Cross-Attention and Inner-Attention Mechanisms
+  authors: Zhixiong Nan, Jizhi Peng, Jingjing Jiang, Hui Chen, Ben Yang, Jingmin Xin, and Nanning Zheng
+  venue: Neurocomputing
+  question: Can attention connect detection and segmentation?
+  topics: []
+  url: https://www.sciencedirect.com/science/article/pii/S0925231221012157
+  year: 2021
+- id: paper7
+  teaser: /images/publications/teasers/calibration.svg
+  title: Line Feature Based Extrinsic Calibration of LiDAR and Camera
+  authors: Jingjing Jiang, Peixin Xue, Shitao Chen, Ziyi Liu, Xuetao Zhang, and Nanning Zheng
+  venue: ICVES
+  question: Can line features align a LiDAR sensor and a camera?
+  topics: []
+  url: https://doi.org/10.1109/ICVES.2018.8519493
+  code: https://github.com/jingjing12110/LiDAR-Camera_calibration
+  year: 2018
+  award: Oral

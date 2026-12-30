@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="flow">
+      <stop stop-color="#4472C4"/>
+      <stop offset=".5" stop-color="#8177CE"/>
+      <stop offset="1" stop-color="#27958B"/>
+    </linearGradient>
+    <g id="node">
+      <circle r="2.45" fill="currentColor"/>
+      <circle r="1" fill="white"/>
+    </g>
+  </defs>
+  <path stroke="#30588B" d="M2.5 28V4L13 16 23 4V28"/>
+  <path stroke="white" stroke-width="4.6" d="M9 28V4L19 16 29.5 4V28"/>
+  <path stroke="url(#flow)" d="M9 28V4L19 16 29.5 4V28"/>
+  <path stroke="white" stroke-width="4.6" stroke-linecap="butt" d="M13.6 15.28 18.4 9.52"/>
+  <path stroke="#30588B" d="M13 16 19 8.8"/>
+  <g color="#30588B"><use href="#node" x="2.5" y="4"/><use href="#node" x="2.5" y="28"/></g>
+  <g color="#27958B"><use href="#node" x="29.5" y="4"/><use href="#node" x="29.5" y="28"/></g>
+</svg>

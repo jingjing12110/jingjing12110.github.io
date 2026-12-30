@@ -1,0 +1,593 @@
+* {
+  box-sizing:border-box
+}
+html {
+  --content-top:87px;
+  scroll-padding-top:var(--content-top)
+}
+body {
+  margin:0;
+  color:var(--text);
+  font:16px/1.65 var(--font);
+  background:radial-gradient(ellipse at 12% 25%,color-mix(in srgb,var(--ice) 50%,white),transparent var(--sidebar)),radial-gradient(ellipse at 23% 2%,color-mix(in srgb,var(--lavender) 45%,white),transparent 27%),#fdfefe;
+  background-attachment:fixed
+}
+nav {
+  position:sticky;
+  top:0;
+  z-index:3;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:28px;
+  padding:16px max(5%,calc(50% - 585px));
+  background:#fcfdffed;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #e0e9f5;
+  font-size:15px;
+  font-weight:600
+}
+nav a {
+  color:var(--text)
+}
+button.active {
+  background:var(--primary);
+  color:white;
+  border-radius:30px;
+  padding:6px 17px
+}
+a {
+  color:var(--link);
+  text-decoration:none
+}
+a:hover {
+  text-decoration:underline
+}
+a.details-link, a.back, #hub .more, #news #news-jump {
+  color:var(--primary);
+}
+a.details-link {
+  display:inline-block;
+  font-size:14px;
+  font-weight:500;
+  white-space:nowrap;
+}
+a.details-link span:first-child {margin-right:2px}
+a.details-link span:last-child {margin-left:2px}
+:is(a.details-link, a.back) {
+  text-decoration:none;
+  & span {display:inline-block}
+  &:is(:focus-visible,:active) {color:var(--link-hover)}
+  @media (hover:hover) and (pointer:fine) {
+    &:hover {color:var(--link-hover)}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    transition:color 180ms ease-out;
+    & span {transition:transform 180ms ease-out}
+    &:active, &:active span {transition-duration:90ms}
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    &:is(:hover,:focus-visible) {--travel:2px}
+    &:active {--travel:1px}
+    & span:first-child {transform:translateX(calc(0px - var(--travel,0px)))}
+    & span:nth-child(2) {transform:translateX(var(--travel,0px))}
+  }
+}
+/* Markdown biography links and opt-in text links. */
+@property --link-highlight {
+  syntax:"<color>";
+  inherits:false;
+  initial-value:transparent;
+}
+:is(a.highlight-link, #about > p a, .join-us a, .detail-copy a):not(.details-link,.back,[data-resource]) {
+  text-decoration:none;
+  background-image:linear-gradient(transparent 70%,var(--link-highlight) 70%);
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+  &:focus-visible {color:var(--link-hover); --link-highlight:#cfe5ff}
+  @media (hover:hover) and (pointer:fine) {
+    &:hover {color:var(--link-hover); --link-highlight:#cfe5ff}
+  }
+  &:active {color:var(--link-hover); --link-highlight:#bad9fc}
+  @media (prefers-reduced-motion:no-preference) {
+    transition:color 180ms ease, --link-highlight 180ms ease;
+    &:active {transition-duration:90ms}
+  }
+}
+:is(a.highlight-link, #about > p a, .join-us a, .detail-copy a, a.details-link, a.back):focus-visible {
+  outline:2px solid var(--link);
+  outline-offset:2px;
+}
+main {
+  width:min(92%,var(--width));
+  margin:32px auto;
+  display:grid;
+  grid-template-columns:var(--sidebar) minmax(0, 1fr);
+  gap:6%
+}
+aside {
+  position:sticky;
+  top:calc(var(--content-top) + 8px);
+  align-self:start;
+  text-align:center;
+  font-size:15px
+}
+aside img {
+  width:62%;
+  max-width:198px;
+  border-radius:50%;
+  aspect-ratio: .84;
+  object-fit:cover;
+  border:5px solid white;
+  box-shadow:0 0 0 1px #dbe5f2,0 8px 24px #61779320
+}
+.profile-name,h2,h1,h3 {
+  color:var(--heading);
+  line-height:1.25
+}
+.profile-name,h2,h1 {
+  font:bold 35px Georgia;
+  letter-spacing:-1px;
+  margin:16px 0 10px
+}
+:is(h2,h1:where(.page-title)) {
+  font-size:31px;
+  margin:0 0 18px
+}
+:is(h2,h1:where(.page-title)) { display:flex; align-items:center; width:fit-content }
+:is(h2,h1:where(.page-title))::after {
+  content:'✧';
+  margin-left:9px;
+  font:normal .78em/1 Arial, sans-serif;
+  color:#819dd4;
+  transition:transform .24s ease, color .24s ease;
+}
+@media (hover:hover) {
+  :is(h2,h1:where(.page-title)):hover::after { transform:rotate(15deg); color:#5379b7 }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(h2,h1:where(.page-title))::after { transition:none }
+  :is(h2,h1:where(.page-title)):hover::after { transform:none }
+}
+h3 {
+  font-size:19px;
+  margin:0 0 5px
+}
+section {
+  margin-bottom:36px
+}
+p {
+  margin:9px 0 14px
+}
+aside p {margin:2px 0 12px}
+.contact-icons {
+  display:flex;
+  justify-content:center;
+  gap:5px;
+}
+.contact-icons a {
+  display:grid;
+  place-items:center;
+  width:37px;
+  height:42px;
+  color:#526681;
+  position:relative;
+  border-radius:50%;
+}
+
+.contact-icons a::after {
+  content:attr(data-tip);
+  position:absolute;
+  bottom:100%;
+  padding:4px 8px;
+  border-radius:6px;
+  background:#243e60;
+  color:white;
+  font:500 12px/1.5 var(--font);
+  white-space:nowrap;
+  pointer-events:none;
+  opacity:0;
+}
+.contact-icons a:last-child::after {right:0}
+#profile :is(.contact-icons a,.group-link):focus-visible {
+  outline:2px solid var(--link); outline-offset:2px;
+}
+.contact-icons a:focus-visible {color:var(--primary)}
+.contact-icons a:focus-visible::after {opacity:1; transition:none}
+@media (hover:hover) and (pointer:fine) {
+  .contact-icons a:hover {color:var(--primary)}
+  .contact-icons a:hover::after {opacity:1}
+}
+#profile .contact-icons a:active {color:var(--link-hover)}
+@media (hover:none),(pointer:coarse) {
+  .contact-icons a:active {background:#e6effb}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #profile :is(.contact-icons a,.group-link) {transition:color 180ms ease-out,background-color 180ms ease-out}
+  #profile :is(.contact-icons a,.group-link):active {transition-duration:90ms}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .contact-icons a::after {transition:opacity 100ms ease-out}
+  .contact-icons a:hover:not(:focus-visible)::after {transition:opacity 150ms ease-out 150ms}
+  .contact-icons svg {transition:transform 180ms ease-out}
+  .contact-icons a:is(:hover,:focus-visible) svg {transform:translateY(-2px)}
+  .contact-icons a:active svg {transform:translateY(-1px); transition-duration:90ms}
+}
+.contact-icons a:not([href]) {cursor:default}
+.contact-icons svg {width:1.4em;height:1.4em}
+.topic {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:12px 0;
+  border-bottom:1px solid #e3eaf4;
+  font-size:15px
+}
+.topic svg {
+  width:68px;
+  flex:none
+}
+.news {
+  display:grid;
+  grid-template-columns:68px auto;
+  gap:9px
+}
+time,b {
+  color:#345f9c
+}
+button {
+  font:600 14px inherit;
+  font-family:inherit;
+  font-weight:600;
+  color:#345784;
+  border:none;
+  background:#edf4fc;
+  padding:8px 14px;
+  border-radius:24px;
+  cursor:pointer;
+  margin:3px
+}
+button:hover {
+  background:#dce9fc
+}
+/* News, Publications and Knowledge Hub filters */
+.section-tabs:not([hidden]) {
+  display:flex; flex-wrap:wrap; gap:0 20px;
+  border-bottom:1px solid #dfe5f0;
+}
+main :is(#filters, #hub .section-tabs) > button {
+  display:inline-flex; align-items:center; gap:4px;
+}
+main :is(#filters, #hub .section-tabs) > button > span[aria-hidden] {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:16px; height:16px; flex:none; line-height:1; letter-spacing:0;
+}
+:is(#filters, #hub .section-tabs) > button > span[aria-hidden] > svg { flex:none }
+/* Optical alignment with the label letters inside the shared 16px slot. */
+#filters button > span[aria-hidden] { transform:translateY(-.5px) }
+#filters [data-topic="Agents"] > span[aria-hidden] { transform:translateY(-1px) }
+main .section-tabs > button {
+  margin:0 0 -1px; padding:8px 0; border:0; border-radius:0;
+  border-bottom:2px solid transparent; background:none;
+  font:600 13.5px/1.45 var(--body); letter-spacing:.01em;
+  color:var(--muted-copy); white-space:nowrap;
+}
+main .section-tabs > button[aria-pressed=true] {
+  color:var(--primary); border-bottom-color:var(--primary);
+}
+@media (hover:hover) and (pointer:fine) {
+  main .section-tabs > button:where([aria-pressed=false]):hover {
+    color:var(--primary); border-bottom-color:#b7ceeb;
+  }
+  main .section-tabs > button[aria-pressed=true]:hover { color:var(--link-hover) }
+}
+main .section-tabs > button:active { color:var(--link-hover) }
+/* Keep the ring inside the scrollable Hub tab bar. */
+.section-tabs > button:focus-visible { outline:2px solid var(--link); outline-offset:-2px }
+@media (prefers-reduced-motion:no-preference) {
+  .section-tabs > button { transition:color 180ms ease-out, border-bottom-color 180ms ease-out }
+  .section-tabs > button:active { transition-duration:90ms }
+}
+@media (max-width:767px) {
+  .section-tabs:not([hidden]) { column-gap:15px }
+  main .section-tabs > button { min-height:44px; padding-top:14px }
+}
+#story {
+  background:linear-gradient(115deg,#e9f4ff,#f3f0ff);
+  padding:24px;
+  border-radius:18px;
+  margin:14px 0 32px
+}
+#story img {
+  width:100%;
+  display:block;
+  border-radius:9px;
+  margin:16px auto
+}
+article {
+  display:grid;
+  grid-template-columns:22% 1fr;
+  gap:20px;
+  padding:21px 0;
+  border-bottom:1px solid #dce6f2;
+  font-size:14px;
+  line-height:1.45
+}
+article img {
+  width:100%;
+  margin-top:12px
+}
+article strong {
+  color:#1c375a;
+  text-decoration:underline
+}
+article h3 {
+  font-size:17px;
+  margin:6px 0
+}
+article h3 a {
+  color:inherit
+}
+small {
+  color:#4768a0;
+  font-weight:600;
+  font-size:13px
+}
+article footer {
+  margin-top:7px
+}
+summary {
+  cursor:pointer
+}
+details {
+  padding:16px 0;
+  border-bottom:1px solid #dae4f0
+}
+
+@media(max-width:850px) {
+  nav {
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  padding:10px;
+  font-size:13px
+}
+main {
+  display:block;
+  margin:20px auto 24px
+}
+aside {
+  position:static;
+  margin-bottom:32px
+}
+aside img {
+  width:106px
+}
+aside p {
+  margin:10px
+}
+article {
+  display:block
+}
+article img {
+  display:none
+}
+.topic svg {
+  width:54px
+}
+.topic {
+  gap:12px
+}
+.profile-name,h2,h1 {
+  font-size:27px
+}
+html {
+  scroll-padding-top:95px
+}
+
+}
+
+[hidden]{display:none!important}
+article footer a{margin-right:1em}
+
+#profile .contact-icons {gap:1px}
+
+#about > p {margin:0 0 15px; text-wrap:pretty}
+#about a:where(:not(.details-link)) {color:var(--link); font-weight:inherit; text-underline-offset:3px}
+#about strong {font-weight:650; color:var(--heading)}
+#about .student-note {
+  container-type:inline-size;
+  margin-top:16px;
+  padding:8px 16px;
+  background:linear-gradient(90deg, #edf4fd, #f5f8fd 55%, transparent);
+  border-left:3px solid var(--primary);
+  border-radius:8px;
+  text-wrap:pretty;
+}
+#about .positions-header, #about .positions-header strong {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--heading);
+  font-size:16px;
+  font-weight:600;
+}
+#about .positions-header strong {font-size:16.5px;line-height:26.4px}
+#about .positions-header svg {color:var(--primary)}
+#about .positions-header {margin-bottom:4px}
+@media (max-width:600px) {
+  #about .student-note {padding-inline:12px}
+}
+#about .student-note b {color:var(--heading); font-weight:650; white-space:nowrap}
+#about .student-note .details-link {margin-left:6px}
+@container (max-width:400px) {
+  #about .positions-header strong {line-height:24.75px; gap:5px}
+}
+
+@font-face {
+  font-family:"WenKai Name";
+  src:url("/fonts/wenkai-name.woff2") format("woff2");
+  font-display:swap;
+}
+:is(#about, #members) .cn-name {
+  font:500 1em/1 "WenKai Name",KaiTi,serif;
+  vertical-align:-.06em;
+  letter-spacing:.06em;
+  white-space:nowrap;
+}
+#about .student-note span:lang(zh-Hans) {
+  font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-weight:400;
+}
+#about .wave {display:inline-flex}
+@media (prefers-reduced-motion:no-preference) {
+  #about .wave > span {
+    transform-origin:75% 85%;
+    animation:hello-wave .75s ease-in-out 3;
+  }
+  #about .wave:hover > span {
+    animation:hello-wave .75s ease-in-out 3, hover-wave .75s ease-in-out 3;
+  }
+  @keyframes hello-wave {
+    30% {transform:rotate(14deg)}
+    70% {transform:rotate(-7deg)}
+  }
+  @keyframes hover-wave {
+    30% {transform:rotate(14deg)}
+    70% {transform:rotate(-7deg)}
+  }
+}
+
+@media (max-width:600px) {
+  body:has(#research, #group, #hub, .join-us) #profile {
+    margin-bottom:22px;
+  }
+  body:has(#about) #profile {margin-bottom:24px}
+  body:has(#research, #group, #hub, .join-us) #profile img {width:95px}
+  body:has(#research, #group, #hub, .join-us) #profile .contact-icons {padding-block:3px}
+}
+
+/* Match the Publications anchor and sticky profile even on short lists. */
+@media (min-width:851px) {
+  main:has(#about, #group, #hub, .join-us) {
+    --profile-top:calc(var(--content-top) + 8px);
+  }
+  main:has(#about, #group, #hub, .join-us) > #profile {
+    margin-top:calc(var(--profile-top) - var(--content-top));
+    top:var(--profile-top);
+  }
+}
+
+/* The 1px portrait ring starts 6.25px below the first About line box. */
+@media (min-width:851px) {
+  main:has(#about) > #profile {margin-top:7.25px}
+  body main:has(#about) > #profile:not([data-scrolled]) {
+    top:min(var(--profile-top), calc(var(--content-top) + 7px));
+  }
+}
+
+/* Keep the full profile visible alongside the home page on short laptops.
+   Below 540px the card scrolls normally so all links remain reachable. */
+@media (min-width:851px) and (min-height:540px) and (max-height:760px) {
+  main:has(#about, #group, #hub, .join-us) { --profile-top:clamp(72px, calc(20dvh - 40px), 95px) }
+  body:has(#research, #group, #hub, .join-us) #profile {
+    position:sticky;
+    top:var(--profile-top);
+    --name-gap:clamp(6px, calc(5dvh - 24px), 12px);
+    --position-gap:clamp(6px, calc(4dvh - 18px), 8px);
+    --institute-gap:clamp(10px, calc(6dvh - 25px), 16px);
+  }
+  body:has(#research, #group, #hub, .join-us) #profile img {
+    max-width:clamp(100px, calc(44dvh - 140px), 198px);
+  }
+  body:has(#research, #group, #hub, .join-us) #profile .contact-icons {padding-block:clamp(3px, calc(3dvh - 14px), 8px)}
+  body:has(#research, #group, #hub, .join-us) #profile .group-link {margin-top:clamp(8px, calc(6dvh - 26px), 16px)}
+}
+
+/* Mobile home page: keep the desktop typography and navigation unchanged. */
+@media (max-width:850px) {
+  body > nav {gap:0 4px; padding:1px 5px}
+  body > nav a {
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:36px; padding-inline:5px; white-space:nowrap;
+  }
+  #about .bio-break {display:block; height:0.65em}
+  #publications #list footer {gap:2px 8px}
+  #publications #list footer a {min-height:42px; padding-inline:4px}
+  body:has(#about) main > div > footer a[href="#top"] {
+    display:inline-flex; align-items:center; min-height:44px; padding-inline:8px;
+    margin-inline-start:-8px;
+  }
+  body:has(#about) :is(nav a, footer a, #news-jump):active {background:#e6effb}
+}
+@media (min-width:580px) and (max-width:850px) {
+  html {scroll-padding-top:68px}
+  body > nav a {min-height:44px}
+}
+
+/* Keep the four in-page links together above the three site links. */
+@media (520px <= width <= 850px) {
+  body > nav {padding-right:52px}
+}
+@media (width < 520px) {
+  body > nav::after {content:""; flex-basis:100%; height:0; order:1}
+  body > nav a:nth-of-type(n+5) {order:2}
+}
+
+/* Keep the footer below the content, filling spare viewport height on short pages. */
+body:has(main > div > :is(#group, #hub, .join-us)) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+main:has(> div > :is(#group, #hub, .join-us)) {
+  flex: 1 0 auto;
+}
+main > div:has(> :is(#group, #hub, .join-us)) {
+  display: flex;
+  flex-direction: column;
+}
+main > div:has(> :is(#group, #hub, .join-us))::after {
+  content: "";
+  flex-grow: 1;
+}
+main > div:has(> :is(#group, #hub, .join-us)) > #site-footer {
+  order: 1;
+}
+@media (max-width: 850px) {
+  main:has(> div > :is(#group, #hub, .join-us)) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  main:has(> div > :is(#group, #hub, .join-us)) > #profile { align-self: stretch }
+  main > div:has(> :is(#group, #hub, .join-us)) { flex: 1 0 auto }
+}
+
+.sr-only, .skip-content:not(:focus) {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+  border:0;
+}
+.skip-content:focus {
+  position:fixed;
+  top:6px;
+  left:8px;
+  z-index:20;
+  padding:8px 14px;
+  border-radius:8px;
+  background:white;
+  color:var(--primary);
+  outline:2px solid currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button, nav a { transition: background-color .18s, color .18s; }
+}

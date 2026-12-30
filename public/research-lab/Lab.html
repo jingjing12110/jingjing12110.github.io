@@ -1,0 +1,796 @@
+<!DOCTYPE html><html class="inlineLab"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/images/branding/lab-icon.svg">
+<title>Envisioning Self-Evolving Agents | Jingjing Jiang</title>
+<meta name="description" content="An interactive 3D demonstration illustrating how multimodal agents learn from experience, test hypotheses, and redesign their own tools.">
+<link rel="canonical" href="https://jingjing12110.github.io/research-lab/Lab.html">
+<meta property="og:site_name" content="Jingjing Jiang">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jingjing12110.github.io/research-lab/Lab.html">
+<meta property="og:image:alt" content="M²MechAI Research Group at Hunan University · Jingjing Jiang · Towards Self-Evolving Multimodal Intelligence. A robot works in a miniature laboratory.">
+<meta property="og:title" content="Envisioning Self-Evolving Agents | Jingjing Jiang">
+<meta property="og:description" content="An interactive 3D demonstration illustrating how multimodal agents learn from experience, test hypotheses, and redesign their own tools.">
+<meta property="og:image" content="https://jingjing12110.github.io/images/branding/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="M²MechAI Research Group at Hunan University · Jingjing Jiang · Towards Self-Evolving Multimodal Intelligence. A robot works in a miniature laboratory.">
+<meta name="twitter:title" content="Envisioning Self-Evolving Agents | Jingjing Jiang">
+<meta name="twitter:description" content="An interactive 3D demonstration illustrating how multimodal agents learn from experience, test hypotheses, and redesign their own tools.">
+<meta name="twitter:image" content="https://jingjing12110.github.io/images/branding/social-preview.png">
+<style>@font-face{font-family:'Fraunces Full';font-weight:100 900;src:url(/fonts/fraunces-latin-full-normal.woff2)}/*Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces) Fraunces-Italic[SOFT,WONK,opsz,wght].ttf: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/@font-face{font-family:Raleway;font-weight:400 800;src:url(/fonts/raleway-latin-wght-normal.woff2)}/*Copyright 2010 The Raleway Project Authors (impallari@gmail.com), with Reserved Font Name "Raleway". Raleway-Italic[wght].ttf: Copyright 2010 The Raleway Project Authors (impallari@gmail.com), with Reserved Font Name "Raleway".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+body{margin:0;color:#1d304e;background:radial-gradient(ellipse at 46% 38%,#fffaf4,#efeffd 65%,#d8e4f3);font:500 14px var(--prose-font)}canvas{display:block;width:100vw;height:100dvh;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}header{position:absolute;top:5%;left:5%;pointer-events:none}small{color:#4f71be;font-weight:700;letter-spacing:.18em}h1{font:550 clamp(23px,3vw,44px) var(--prose-font);margin:8px 0}nav{display:flex;position:absolute;bottom:4%;left:50%;transform:translateX(-50%);gap:3px;padding:5px;border-radius:32px;background:#ffffffde;box-shadow:0 5px 22px #36497315}button{font:600 13px var(--prose-font);border:0;padding:11px 15px;border-radius:24px;background:none;color:inherit;cursor:pointer}button:hover{background:#e5e3fd}button:first-child{background:#4f71be;color:white}@media(max-width:600px){button{padding:10px}header{text-align:center;width:90%}}@media(min-width:601px),(max-height:580px){header{display:none}}button:first-child{background:none;color:inherit}button.selected,button.selected:hover{background:#4f71be;color:white}nav{bottom:2%}@media(max-width:600px){nav{width:max-content;max-width:96vw;flex-wrap:wrap;justify-content:center}button{padding:10px 6px;font-size:11px}}@media(max-width:364px){nav{width:260px}}@media(max-width:480px){nav{width:314px}button{font-size:12px;padding:9px 9px}}</style>
+<style>
+:root{--top:88px;--bottom:136px;--ink:#213651;--blue:#4f71be}
+body{height:100dvh;overflow:hidden;color:var(--ink);background:radial-gradient(ellipse at 50% 46%,#fffaf6,#f0f2fc 66%,#e6edfa)}
+header,nav{display:none!important}
+body>canvas{mask-image:linear-gradient(transparent,#000 3%,#000 97%,transparent);position:absolute;top:var(--top);height:calc(100dvh - var(--top) - var(--bottom))}
+#bar,#foot{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;z-index:3}
+#bar{top:0;height:var(--top)}#brand{font:550 clamp(23px,2.6vw,30px) var(--prose-font);letter-spacing:-.035em}small{font-size:10px;display:block;letter-spacing:.17em;text-transform:uppercase;margin-bottom:3px}
+#summary{text-align:center;position:absolute;left:50%;transform:translateX(-50%);width:45vw;font:550 clamp(16px,1.65vw,20px) var(--prose-font);line-height:1.16}
+#summary small{font:750 10px var(--prose-font);letter-spacing:.16em;margin-bottom:7px}
+.seg,#switches,#player{display:flex;align-items:center;gap:3px;padding:4px;border-radius:30px;background:#ffffffd9;box-shadow:0 3px 18px #4559900e}
+button{padding:9px 13px;font-size:13px;white-space:nowrap}
+button[aria-pressed=true],#play{background:var(--blue);color:white}
+#foot{bottom:0;height:var(--bottom);flex-direction:column;justify-content:center;gap:12px;padding:0}
+#evidence{height:45px;display:flex;gap:14px;justify-content:center;align-items:center;font-size:14px;font-weight:650}
+#evidence span{display:inline-flex;align-items:center;gap:7px}#evidence strong{font:550 20px var(--prose-font)}
+#evidence svg{width:50px;height:42px}#evidence i{font-style:normal;color:#7887a2}
+#row{display:flex;gap:13px}#switches button{background:#e8edf9;color:#38528c}#switches button:before{content:'✓ ';font-family:system-ui}
+#switches button[aria-pressed=false]{background:#fff;color:#778196;text-decoration:line-through}#switches button[aria-pressed=false]:before{content:'○ '}
+#player input{width:clamp(120px,17vw,250px);accent-color:var(--blue);cursor:pointer}#clock{font:12px var(--prose-font);color:#556785;padding:0 5px}
+#play{min-width:64px}#speed{min-width:52px}#reset{font:20px/16px system-ui;padding:8px}
+#float{position:absolute;inset:var(--top) 0 var(--bottom);overflow:hidden;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-100%);font:700 13px var(--prose-font);padding:6px 11px;background:#203755ee;color:white;border-radius:12px;box-shadow:0 3px 10px #14274922;white-space:nowrap}
+.tag:after{position:absolute;content:'';left:50%;top:99%;height:11px;width:1px;background:#324872}
+.tag.good{background:#18776e}.tag.bad{background:#9a5435}
+#views{display:flex;gap:7px;align-items:center}#explore{background:#fff}
+nav.open{display:flex!important;position:absolute;top:calc(var(--top) - 4px);bottom:auto;z-index:6;max-width:95vw;flex-wrap:wrap;justify-content:center;width:max-content}
+#bar #see{color:#386294}
+#cross{position:absolute;top:5px;right:2.6vw;padding:11px 16px;background:#fffffff2;border-radius:18px;text-align:center;font-size:12px;box-shadow:0 4px 14px #1427490f}
+#cross div{display:flex;gap:13px}#cross b:before{content:'';display:block;width:39px;height:39px;border-radius:50%;margin:6px auto;background:linear-gradient(90deg,#ffa334 50%,#ffd59f 50%);box-shadow:inset 0 0 0 1px #df8539}
+#cross b+b:before{background:radial-gradient(circle,#344662 47%,transparent 49%),#ffc173}
+#evidence .sensor{display:block;width:128px;height:42px;border-radius:9px}
+@media(max-width:920px){#brand{font-size:23px}#views button,button{font-size:12px;padding:9px}#summary{width:40%;left:46%}#evidence{font-size:12px}}
+@media(max-width:730px){:root{--top:118px;--bottom:168px}#bar{align-items:flex-start;padding-top:12px;box-sizing:border-box}#brand{font-size:20px}#brand small{font-size:8px}#summary{left:50%;width:96%;top:65px;font-size:16px}#summary small{font-size:9px;margin-bottom:4px}
+#row{flex-direction:column;align-items:center;gap:6px}#player input{width:30vw}#evidence{gap:6px;font-size:11px}#evidence strong{font-size:16px}#evidence svg{width:30px}#evidence .sensor{width:88px;height:32px}#cross{font-size:10px;padding:7px}#cross b:before{width:23px;height:23px}#cross small{font-size:8px}#foot{gap:6px}#switches button{padding:9px 10px}}
+@media(max-height:520px){:root{--top:56px;--bottom:87px}#brand{display:none}#summary{left:2vw;transform:none;text-align:left;top:7px;width:58vw;font-size:14px}#views{margin-left:auto}#row{flex-direction:row;gap:4px}#row button{font-size:10px;padding:6px}#player input{width:13vw}#foot{gap:0}#evidence{height:40px}#play,#speed{min-width:36px}#clock{display:none}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+<style>
+.inlineLab{--top:0px!important;--bottom:0px!important}
+.inlineLab #foot,.inlineLab #bar,.inlineLab nav,.inlineLab #backView{display:none!important}
+.inlineLab body{background:radial-gradient(ellipse at 50% 40%,#fffaf6,#edf1fb 77%)}
+.inlineLab body>canvas{mask-image:linear-gradient(transparent,#000 2%,#000 96%,transparent)}
+.inlineLab .tag{font-size:11px;padding:4px 8px}
+</style><style>/* Keep playback gestures away from the experiment switches. */
+@media(max-width:540px) and (min-height:521px){
+ html:not(.inlineLab){--bottom:239px;--top:117px}
+ #foot #paceBar{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;column-gap:6px;row-gap:1px;width:94vw;padding-top:4px}
+ #foot #paceBar .seg{justify-self:start}
+ #foot #paceBar button{font-size:12px;min-height:31px;padding:6px 10px}
+ #foot #paceBar #reset{font-size:19px;min-width:32px}
+ #foot #paceBar #speed{min-width:39px}
+ #foot #paceBar #play{min-width:56px}
+ #foot #paceBar #seek{grid-column:1/4;grid-row:2;width:100%;height:29px;margin:0}
+ #foot #paceBar #clock{grid-column:4;grid-row:2;font:11px var(--prose-font);min-width:auto;white-space:nowrap;padding:0}
+ #foot #row #tabs button{font-size:11px;padding:8px 10px}
+ #foot #row.scenes #player button{min-height:25px;font-size:11px}
+ #foot #row #testbar :is(#dry,#slick){padding-inline:6px;min-height:31px}
+ #foot #row #switches button,#foot #row #testbar button{font-size:clamp(9px,2.81vw,12px)}
+ #foot.reviewing #evidence{height:77px}
+}
+@media(max-width:355px) and (min-height:521px){
+ #foot #paceBar{column-gap:3px}
+ #foot #paceBar button{font-size:11px;padding:6px}
+}
+@media(max-height:520px) and (max-width:730px){
+ #foot #row button{letter-spacing:0}
+}
+@media(max-width:540px) and (min-height:521px){
+ html:not(.inlineLab){--bottom:248px}
+ #foot #row,#foot #row:has(.later),#foot #paceBar{flex-shrink:0}
+ #foot.reviewing #evidence{height:74px;flex-shrink:0}
+ #foot.reviewing #row.scenes #player button{min-height:23px}
+}
+</style><div id="bar"><div id="brand"><small>01　/　03</small>Understand</div><div id="journal" hidden></div><div id="summary"><small id="step"></small><div id="caption"></div></div><div id="views"><div class="seg"><button id="robot" aria-pressed="true">Robot</button><button id="observer" aria-pressed="false">Observer</button></div><button id="explore">Camera ⌄</button></div></div>
+<div id="foot"><div id="paceBar"><div class="seg" aria-label="Playback mode"><button id="storyMode" title="Guided Tour · 4:12">Guided Tour</button><button id="fullMode" title="Free Exploration · 8:08">Free Exploration</button></div></div><div id="evidence"></div><div id="row"><div id="switches"></div><div id="testbar" hidden><button id="actual" aria-pressed="true">Physical test</button><button id="dry" aria-pressed="false">Dry</button><button id="slick" aria-pressed="true">Slick</button></div><div id="player"><button id="designJump">Design</button><button id="memo">Review</button><button id="forceJump">Force</button><button id="learnJump">Learn</button><button id="jump" title="Replay first grasp">Grasp</button><button id="reset" aria-label="Replay">↻</button><button id="play">Pause</button><input id="seek" type="range" min="0" step=".01" aria-label="Timeline"><span id="clock"></span><button id="speed">1×</button></div></div></div>
+<style>
+.tag{transform:translate(-50%,-50%);font-variant-numeric:tabular-nums}
+.tag:after{display:none}
+#cross{top:auto;right:auto;left:3vw;background:none;padding:0;box-shadow:none}
+#bar:has(#cross:not([hidden])) #brand{visibility:hidden}
+#cross b:before{width:24px;height:24px;margin:2px auto}
+#cross div{justify-content:center}
+#cross small{margin:0}
+#play:disabled{background:#dae2f0;color:#50648d;cursor:default}
+#switches button[aria-pressed=false]{text-decoration:none;box-shadow:inset 0 0 0 1px #d8e1f0}
+#evidence span:has(.sensor){background:#233952;border-radius:9px;color:white;padding-left:10px;overflow:hidden}
+@media(max-width:920px){#summary{width:41%;left:45%}#cross{font-size:11px}#cross small{font-size:8px}}
+@media(max-width:730px){#cross{width:100px}#cross b:before{width:16px;height:16px}#summary{left:50%;width:96%}.tag{font-size:11px;padding:5px 8px}#views{gap:2px}#views button{padding:8px 7px}#evidence span:has(.sensor){padding-left:6px}}
+@media(max-width:354px){#cross{width:85px}#cross div{gap:4px}#views button{font-size:10px}#switches button{padding:8px 6px}#row{max-width:100%}#player{gap:0}#player input{width:25vw}}
+@media(max-height:520px){#bar #cross{display:none}#summary{left:2%;width:58%}#bar{padding-top:0;align-items:center}#evidence svg{height:34px}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+<style>
+#clock{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:800px){#clock{font-size:10px;padding:0 2px}#player input{max-width:25vw}#player button{padding:8px}#speed{min-width:42px}}
+@media(max-width:360px){#clock{display:none}}
+@media(min-width:731px) and (max-width:820px){#summary{left:44%;width:39%}#player input{width:13vw}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+<style>
+@media(max-height:520px){#bar #summary{left:2vw;transform:none;width:calc(94vw - 240px);text-align:left}#bar #views{margin-left:auto}#bar #summary small{margin-bottom:3px}#bar #views button{font-size:11px;padding:7px}#row #player input{width:12vw}#row #switches button{padding:6px}#bar #brand{display:none}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+<style>#jump{color:#365998;background:#e7eafb} @media(max-width:930px){#clock{display:none}}@media(max-width:370px){#player input{width:19vw}}#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style><style>
+#learnJump{color:#574c9b;background:#ebe7ff}
+.record{padding:8px 13px;border-radius:14px;color:#844622;background:#f9ebde}
+@media(max-width:1100px){#clock{display:none}#player input{width:13vw}}
+@media(max-width:930px){#player button{padding:7px}#row{gap:5px}#player input{width:10vw}}
+@media(max-width:730px){#player input{width:20vw}.record{padding:7px 6px}}
+@media(max-width:410px){#jump{display:none}#player input{width:24vw}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style><style>
+#forceJump{background:#d1e5e6;color:#215a5b}
+#gauge,#maps{display:flex;gap:14px;align-items:center}#maps{gap:4px}
+#maps .pressureMap{position:static;width:53px;height:40px;border-radius:8px;cursor:default}
+.measure{min-width:78px;text-align:center;font-variant-numeric:tabular-nums}
+.measure small{font-size:9px;letter-spacing:.1em}
+.measure b{font-size:15px}
+#track{height:4px;background:#d2dcec;border-radius:3px;position:relative;margin-top:3px}
+#level{height:100%;border-radius:3px}
+#track:after{content:'';position:absolute;left:58.33%;height:10px;top:-3px;border-left:2px solid #944e2c}
+@media(max-width:1250px){#clock{display:none}#player input{width:12vw}}
+@media(max-width:1070px){#player button,#switches button{padding:8px}#jump{display:none}}
+@media(max-width:930px){#player input{width:10vw}#player button,#switches button{padding:7px 6px;font-size:11px}#play,#speed{min-width:38px}}
+@media(max-width:730px){#player input{width:22vw}#row #switches button{padding:8px 6px}#gauge{gap:6px}.measure{min-width:58px}.measure small{font-size:8px}.measure b{font-size:12px}#maps .pressureMap{width:36px;height:32px}.record{padding:6px 4px;font-size:10px}}
+@media(max-width:375px){#row #switches button{padding:7px 4px;font-size:10px}#gauge{gap:4px}#maps .pressureMap{width:28px;height:27px}}
+@media(max-height:520px){#player input{width:10vw}#row #switches button,#row #player button{padding:6px 4px}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+<style>
+#cross[data-mode] b{display:block;font-size:17px;margin:3px 0}
+#cross[data-mode] small{font-size:9px;letter-spacing:.07em}
+@media(max-width:730px){#cross[data-mode] b{font-size:13px}#cross[data-mode] small{font-size:8px}}
+@media(min-width:410px) and (max-width:730px) and (min-height:521px){#jump{display:block}}
+@media(max-width:410px) and (min-height:521px){#jump{display:block}#row #player button{padding:7px 4px;font-size:10px}#player input{width:16vw}}
+@media(min-width:931px) and (max-width:1070px){#jump{display:block}#player input{width:9vw}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style><style>
+#cross[data-mode] b:before{display:none}
+@media(min-width:731px) and (max-width:1100px) and (min-height:521px){#summary{left:44%;width:39%;font-size:16px}}
+@media(max-width:730px) and (min-height:521px){#bar #cross[data-mode]{top:6px;left:2vw}#cross[data-mode] b{margin:2px 0}#bar #cross[data-mode] small{font-size:7px}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+<style>
+#journal{position:absolute;left:3vw;top:calc(50% + 26px);font-size:10px;color:#56699b;letter-spacing:.035em}
+#journal i{display:inline-block;border:1px solid #839ac5;border-radius:50%;width:6px;height:6px;margin-left:5px}
+#journal .done{background:#5482c5;animation:write .42s ease-out}
+@keyframes write{50%{transform:scale(1.45)}}
+#bar:has(#cross:not([hidden])) #journal{display:none}
+#memo{background:#e6e1fb;color:#514384}
+#foot.reviewing{gap:5px}
+#foot.reviewing #evidence{height:83px}
+#foot.reviewing #evidence .results{display:flex;align-items:center;flex-direction:column;gap:4px}
+.cards{display:flex;gap:10px}
+#evidence .trial{border-radius:14px;border:1px solid #d6def0;background:#ffffffbf;text-align:left;padding:5px 15px 5px 9px;display:flex;align-items:center;gap:8px;opacity:.53;font-size:12px;min-width:186px}
+#evidence .trial.lit,#evidence .trial:hover{opacity:1;background:#fff;box-shadow:0 3px 14px #4662ae12;border-color:#9bb6e6}
+#evidence .trial.risk.lit{border-color:#e7ae8b;background:#fff8f2}
+#evidence .trial[aria-pressed=true]{color:#213651;outline:2px solid #6483c6}
+.trial small{font-size:9px;letter-spacing:.08em;margin-bottom:2px}
+.trial em{margin-left:9px;font-style:normal;font-weight:500}
+.trial div div{font-size:11px;color:#526799;margin-top:2px}
+.trial.risk div div{color:#a4512d}
+#evidence .trial svg{width:43px;height:43px}
+.explain{font-size:11px;color:#52678a}
+.noRecall{padding:15px 20px;background:#ffffffad;border-radius:15px}
+#row button{padding:8px 9px}
+@media(max-width:1280px){#clock{display:none}#player input{width:11vw}}
+@media(max-width:1100px){#row button{padding:7px 6px;font-size:11px}#jump{display:none}#play,#speed{min-width:42px}}
+@media(max-width:930px){#row button{padding:7px 5px;font-size:10px}#player input{width:8vw}}
+@media(max-width:730px){#row #switches button{font-size:10px;padding:7px 5px}#row #player button{font-size:10px;padding:7px 6px}#player input{width:17vw}#jump{display:none}#journal{top:44px}
+.cards{gap:4px}#evidence .trial{padding:6px;min-width:0;width:30vw;justify-content:center;font-size:11px;gap:2px}
+#evidence .trial svg{display:none}.trial small{font-size:8px}.trial div div{font-size:9px}.trial em{margin-left:4px;font-size:9px}.explain{font-size:10px}
+#foot.reviewing{gap:2px}}
+@media(max-width:375px){#row #switches button,#row #player button{font-size:9px;padding:7px 3px}#row #switches button:before{display:none}#player input{width:13vw}#evidence .trial{padding:4px 2px}.trial div div{font-size:8px}.explain{font-size:9px}}
+@media(max-height:520px){#journal{display:none}#foot.reviewing #evidence{height:45px}#evidence .trial svg,.explain{display:none}#evidence .trial{padding:3px 9px;font-size:10px;min-width:0}.trial div div{margin-top:0;font-size:9px}.trial small{font-size:8px;margin:0}#row #switches button,#row #player button{padding:6px 3px;font-size:9px}}
+
+
+@media(min-width:731px) and (min-height:521px){#bar:has(#journal:not([hidden])) #brand{transform:translateY(-9px);line-height:1.04}}
+#evidence .trial{transition:opacity .25s,background .25s,border-color .25s}
+#remember[aria-pressed=true]{background:#e5e3fd;color:#564a96}
+
+@media(max-width:730px) and (min-height:521px){#bar:has(#journal:not([hidden])) #brand{line-height:1.04;transform:translateY(-4px)}#journal{top:46px;font-size:9px}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+<style>
+.study{text-align:center;font-variant-numeric:tabular-nums}
+.choices{display:flex;align-items:center;justify-content:center;gap:clamp(5px,2vw,23px)}
+.choices button,#retest{background:#fff;border:1px solid #cbd7ee;border-radius:14px;padding:9px 14px;color:#536789}
+.choices button[aria-pressed=true]{background:#e1eaff;color:#3057a9;border-color:#8aa9ee}
+.gauge{width:clamp(88px,24vw,210px);font-size:14px}
+.track{position:relative;background:#d8e2f4;height:7px;border-radius:6px;margin:7px 0}
+.track:after{content:'';position:absolute;left:58.333%;width:2px;height:15px;top:-4px;background:#425377}
+#barP{height:100%;border-radius:6px}
+.details{font-size:11px;color:#566a8e;margin-top:6px}
+@media(max-width:600px),(max-height:520px){.choices button,.gauge,#retest{padding:5px;font-size:10px}.details{font-size:9px;margin:0}.track{margin:4px 0;height:5px}.track:after{height:11px;top:-3px}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+<style>
+@media(max-width:730px) and (min-height:521px){
+ :root{--top:128px;--bottom:176px}
+ #summary{top:64px;font-size:15px;line-height:1.15;text-wrap:balance}
+ #summary small{line-height:12px}
+ #cross[data-mode] small{letter-spacing:.01em}
+ #cross[data-mode] b{margin:1px 0}
+ #cross[data-mode]{width:110px}
+ #evidence{max-width:98vw}
+}
+@media(max-width:360px) and (min-height:521px){
+ #summary{font-size:13.5px}
+ #cross[data-mode]{width:95px}
+ #cross[data-mode] small{font-size:7px}
+ #evidence{font-size:10px}
+}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+<dialog id="sheetCAD"><button>Close ×</button></dialog>
+<style>
+#designJump,#blueprint{background:#d9f4ef;color:#196e69}
+#sheetCAD{background:#142e49;border:none;border-radius:18px;padding:0;margin:auto;max-width:95vw}
+#sheetCAD::backdrop{background:#16284d88}
+#sheetCAD canvas{display:block;position:static;width:min(92vw,115vh,980px);height:auto}
+#sheetCAD button{float:right;color:white;background:none}
+@media(max-width:1350px){#clock{display:none}#player input{width:10vw}}
+@media(min-width:731px) and (max-width:1140px){#row button{padding:6px 5px;font-size:10px}#player input{width:7vw}#jump{display:none}}
+@media(max-width:730px){#row #player button{padding:6px 4px;font-size:9px}#player input{width:13vw}#player{gap:1px}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+<style>
+.simData{display:flex;gap:12px;align-items:center;font-variant-numeric:tabular-nums}
+.simData .up{color:#087563}.simData .down{color:#b14129}
+#rerun,#simButton[aria-pressed=true]{background:#dedffc;color:#5442a3}
+@media(min-width:731px){#row #switches button,#row #player button{padding:8px 7px;font-size:11px}#player input{width:9vw}#clock{display:none}}
+@media(min-width:731px) and (max-width:990px){#row #switches button,#row #player button{font-size:10px;padding:7px 4px}#row{gap:4px}#player input{width:7vw}#jump{display:none}}
+@media(max-width:870px){#row #switches button:before{display:none}#switches{gap:1px}#row #switches button{font-size:10px;padding:7px 4px}}
+@media(max-width:410px){#row #switches button{padding:7px 3px;font-size:9px}.simData{gap:5px}#evidence .simData button{font-size:10px;padding:7px 6px}}
+@media(max-width:350px){#row #switches button{font-size:8.5px;padding:7px 2px}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+
+<style>
+.compareLoads{display:grid;gap:5px;font-size:12px}
+.compareLoads div{display:grid;align-items:center;grid-template-columns:85px clamp(85px,17vw,210px) 60px;gap:10px;text-align:left}
+.compareLoads em,.compareLoads u{display:block;height:7px;background:#dfe5f3;border-radius:9px}
+.compareLoads u{background:#228e84}.compareLoads div+div u{background:#526992}
+@media(max-width:400px){.compareLoads{font-size:11px}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style><style>#rebuild{background:#dcf6ef;color:#186d60}progress{width:18vw;accent-color:#348eae}#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style>
+<style>
+#testbar:not([hidden]){display:flex;background:white;border-radius:28px;align-items:center;padding:3px;gap:2px}
+#actual[aria-pressed=true]:before{content:'✓ '}
+#testbar #actual[aria-pressed=true],#other,#againGap{background:#daf2ed;color:#196e67}
+#actual[aria-pressed=false]{text-decoration:line-through}
+#switches.later button:nth-child(-n+4){display:none}
+.gapInfo{display:flex;align-items:center;gap:13px}
+.pred{color:#595bb3}.obs{color:#b45524}
+#evidence .tracePlot{width:130px;height:44px}
+.case{padding:7px 12px;border-radius:15px;background:#fff;color:#637192}
+.case.current{background:#dedffc;color:#474798}
+#row #testbar button{padding:7px;font-size:11px}
+@media(max-width:1160px){#row:has(.later) #jump,#row:has(.later) #memo{display:none}}
+@media(max-width:1000px){#row:has(.later) #forceJump,#row:has(.later) #learnJump{display:none}#row #testbar button{font-size:10px;padding:6px 4px}}
+@media(max-width:730px){#row:has(.later){display:grid;grid-template-columns:auto auto;gap:4px}#row:has(.later) #player{grid-column:1/3;justify-content:center}#row:has(.later) #player input{width:31vw}#row #testbar button,#row .later button{font-size:9px;padding:5px 3px}#evidence .tracePlot{width:80px}.gapInfo{font-size:10px;gap:5px}.case{padding:5px}}
+@media(max-width:370px){#row #testbar button,#row #switches.later button{font-size:8px;padding:5px 2px}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style><style>
+.case.current{box-shadow:0 0 0 1.5px #8284cd}
+.goodCase{color:#147565}.badCase{color:#a64526}
+.case.goodCase{background:#d9f5ed}.case.badCase{background:#ffeadc}
+@media(max-width:380px){.gapInfo{font-size:9px;gap:4px}#againGap,#other{padding:6px;font-size:10px}}
+#redo3{background:#d8f4ec;color:#166d60}
+.compareLoads.gripLimits{gap:2px;line-height:1.08;font-size:11px}
+@media(max-width:460px){.compareLoads.gripLimits div{grid-template-columns:65px 82px 52px;gap:5px}}
+</style><style>.lessons{display:flex;align-items:center;gap:9px}.lessons span,#againFit{padding:6px 10px;border-radius:20px;background:#e9effa;color:#52638c}.lessons .current,#againFit{background:#d5f7ed;color:#146a61}.lessons i{color:#9daac6}@media(max-width:510px){.lessons{gap:3px;font-size:10px}.lessons span{padding:6px}}</style><style>
+.lessons button,#recap{display:inline-flex;align-items:center;gap:4px;background:#eef2fa;color:#42628a;padding:5px 9px}
+.lessons button[aria-pressed=true],#recap{background:#d7f6ec;color:#146d5d}
+.lessons svg{pointer-events:none}
+@media(max-width:520px){.lessons button,#recap{font-size:10px;padding:4px;gap:2px}.lessons svg{width:19px}}
+</style><style>
+.cause{display:flex;align-items:center;gap:14px}.planned{color:#6752b9}.slipped{color:#b05225}
+#brand small{transition:color .3s}#brand[data-chapter="1"] small{color:#6752b9}#brand[data-chapter="2"] small{color:#18786d}
+</style><style>.planned:before{content:"";display:inline-block;vertical-align:middle;width:23px;margin-right:6px;border-top:2px dashed currentColor}</style><style>
+.matchCount{color:#157361}
+@media(max-width:400px){#evidence:has(.matchCount){font-size:10px;gap:4px}}
+</style><style>
+#backView{position:absolute;right:2.6vw;bottom:4%;z-index:5;pointer-events:auto;color:#345183;background:#ffffffed;box-shadow:0 3px 16px #263a681d;padding:8px 13px;border:1px solid #d4dff3;font-size:12px}
+#backView[hidden]{display:none}
+#backView:hover{background:#eaf0ff}
+@media(max-width:600px){#backView{font-size:10px;padding:6px 8px;bottom:2%}}
+</style><style>:root{--bottom:164px}
+#foot{gap:6px}
+#paceBar{order:3;display:flex;align-items:center;justify-content:center;gap:8px;width:min(880px,94vw)}
+#paceBar .seg{padding:3px}
+#paceBar button{padding:7px 12px;font-size:12px}
+#paceBar #clock{display:inline;font-size:11px;color:#495e81;min-width:72px;text-align:center}
+#paceBar input{min-width:20px;flex:1;max-width:none;accent-color:#536fb4}
+#paceBar #play{min-width:68px}
+#paceBar #speed{min-width:46px}
+#row #player:has(button){background:transparent;box-shadow:none}
+@media(max-width:730px){:root{--bottom:191px}#paceBar{gap:3px;width:97vw}#paceBar button{font-size:10px;padding:6px}#paceBar #speed{min-width:30px}#paceBar #play{min-width:42px}#paceBar #clock{font-size:9px;min-width:53px}#row{gap:1px}#foot{gap:3px}}
+@media(max-width:370px){#paceBar button{padding:5px 4px}#paceBar #reset{padding:3px}#paceBar #clock{min-width:48px;font-size:8px}}
+@media(max-height:520px){:root{--bottom:121px}#foot{gap:1px}#paceBar button{padding:5px 8px;font-size:10px}}
+</style><style>#foot{--accent:#385eae;gap:6px}
+#foot #row,#foot #row:has(.later){display:flex;flex-flow:row nowrap;align-items:center;gap:10px;justify-content:flex-start;width:min(850px,96vw);min-height:39px}
+#tabs{padding:3px;background:#dce5f5;gap:1px}
+#tabs button{color:#445d83}
+#tabs button[aria-pressed=true]{color:#244a90;background:white;box-shadow:0 1px 5px #16336417}
+#foot #row :is(#tabs,#switches,#player,#testbar) button{font-size:12px;padding:8px 10px;line-height:14px}
+#foot #row #switches,#foot #row #player{flex:1;justify-content:space-evenly;background:transparent;box-shadow:none;padding:0}
+#foot #row:not(.scenes) #player,#foot #row.scenes :is(#switches,#testbar){display:none}
+#foot #row.scenes #player button{display:block}
+#foot #row #player button[aria-current=step]{color:#fff;background:var(--accent)}
+#foot #row #player button:disabled{opacity:.45;cursor:not-allowed}
+#foot #row #switches button,#foot #row #actual{background:white;color:#566986;text-decoration:none;border:1px solid #d9e2f2;border-radius:11px}
+#foot #row #switches button[aria-pressed=true],#foot #row #actual[aria-pressed=true]{background:#fbfdff;color:#264775}
+#foot #row :is(#switches button,#actual):before{content:'';display:inline-block;width:16px;height:10px;border-radius:7px;margin-right:5px;background:radial-gradient(circle at 5px 50%,white 3px,transparent 3.5px),#94a3ba;vertical-align:0}
+#foot #row :is(#switches button,#actual)[aria-pressed=true]:before{background:radial-gradient(circle at 11px 50%,white 3px,transparent 3.5px),#168677}
+#foot #row button.needed{outline:2px solid #c16c30;outline-offset:1px}
+#foot #row #testbar{background:#dfe8f7;padding:3px}
+#foot #paceBar{gap:7px;border-top:1px solid #cdd9ee;width:min(850px,96vw);padding-top:6px}
+#paceBar #seek{cursor:pointer;background:linear-gradient(90deg,transparent calc(var(--learn) - 1px),#607fab var(--learn),transparent calc(var(--learn) + 1px),transparent calc(var(--evolve) - 1px),#607fab var(--evolve),transparent calc(var(--evolve) + 1px)) center bottom / 100% 4px no-repeat;height:26px}
+#paceBar #speed{font-variant-numeric:tabular-nums;background:#ffffffb0}
+#paceBar #play{background:#365da8}
+#paceBar #play:disabled{background:#89613c}
+button:focus-visible,input:focus-visible{outline:2px solid #2b58ac;outline-offset:2px}
+@media(hover:hover){#foot button:not(:disabled):hover{box-shadow:0 0 0 2px #7897ce88}}
+@media(min-width:731px) and (max-width:920px){#foot #row :is(#tabs,#switches,#player,#testbar) button{padding:7px 6px;font-size:11px}}
+@media(max-width:730px) and (min-height:521px){
+:root{--bottom:208px}
+#foot #row,#foot #row:has(.later){flex-wrap:wrap;justify-content:center;gap:4px;min-height:70px}
+#foot #row #tabs{margin:0 calc(50% - 80px)}
+#foot #row #switches,#foot #row #player{gap:2px;flex:0 1 100%}
+#foot #row #switches.later{flex:0 1 auto}
+#foot #row :is(#tabs,#switches,#player,#testbar) button{font-size:10px;padding:7px 4px}
+#foot #row :is(#switches button,#actual):before{display:block;margin:0 auto 2px}
+#foot #row.scenes #player{display:flex;flex-wrap:wrap;gap:0}
+#foot #row.scenes #player button{padding:6px 3px}
+#foot #paceBar{gap:2px;padding-top:3px}
+#foot{gap:3px}
+#foot.reviewing{gap:0}
+}
+@media(max-width:380px){#foot #row :is(#switches,#player,#testbar) button{font-size:9px;padding:5px 2px}}
+@media(max-height:520px){
+#foot #row,#foot #row:has(.later){min-height:26px;gap:4px}
+#foot #row :is(#tabs,#switches,#player,#testbar) button{padding:5px 3px;font-size:10px}
+#foot #row :is(#switches button,#actual):before{width:8px;height:8px;background:#8491a8;margin-right:2px}
+#foot #row :is(#switches button,#actual)[aria-pressed=true]:before{background:#168677}
+#foot,#foot.reviewing{gap:1px}#foot #paceBar{padding-top:0}
+}
+#foot #row.scenes #player button:not([aria-current=step]){color:#334e76;background:#ffffffa8}
+@media(max-width:730px) and (min-height:521px){
+#foot #row.scenes #player{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+#foot #row.scenes #player button{padding:4px 3px;font-size:10px}
+#foot #row.scenes{gap:1px}
+}
+@media(max-height:520px) and (max-width:675px){
+#foot #row :is(#tabs,#switches,#player,#testbar) button{font-size:9px;padding:5px 2px}
+}
+#foot:has(nav.open) #row{display:none!important}
+#foot nav.open{position:static;transform:none;box-sizing:border-box;align-items:center;justify-content:space-evenly;width:min(850px,96vw);max-width:96vw;min-height:39px;gap:2px;padding:3px}
+#foot nav button{font-size:12px;padding:8px 9px;line-height:14px}
+#explore[aria-expanded=true]{background:#365da8;color:white}
+#foot nav button.selected{background:#365da8;color:white}
+#foot #row button.needed{background:#fff5e7;color:#824717}
+@media(max-width:920px){#foot nav button{font-size:11px;padding:7px 5px}}
+@media(max-width:730px) and (min-height:521px){
+#foot nav.open{min-height:70px;display:grid!important;grid-template-columns:repeat(6,1fr);border-radius:18px}
+#foot nav button{padding:7px 2px;font-size:10px}
+#foot nav button:nth-child(9){grid-column:span 2}
+}
+@media(max-height:520px){#foot nav.open{min-height:26px}#foot nav button{padding:5px 2px;font-size:10px}}
+
+@media(pointer:coarse){
+ #foot button,#bar button,nav button{touch-action:manipulation}
+ #foot #paceBar #seek{touch-action:none}
+}
+@media(min-height:680px) and (max-width:730px){
+ #foot #paceBar button,#bar #views button,#foot #row #tabs button{min-height:36px}
+ #foot #row #switches button{min-height:44px}
+ #foot #row.scenes #player button{min-height:31px}
+ #foot #paceBar #seek{height:34px}
+}
+@media(min-height:680px) and (min-width:731px) and (max-width:1100px){
+ #foot #row :is(#tabs,#switches,#player,#testbar) button,#foot #paceBar button,#bar #views button{min-height:36px}
+ #foot #paceBar #seek{height:34px}
+ #foot #paceBar{gap:6px}
+}
+@media(max-height:520px){
+ #foot #paceBar button,#foot #row #tabs button,#foot #row #switches button{min-height:28px}
+ #foot #paceBar #seek{height:28px}
+ #foot #paceBar #reset{min-width:29px}
+}
+#showTools{display:none}
+@media(orientation:landscape) and (max-height:520px) and (max-width:1024px){
+ html:not(.inlineLab){--top:50px;--bottom:116px}
+ html.watching:not(.inlineLab){--bottom:48px}
+ .watching #foot #paceBar,.watching #foot #row{display:none}
+ .watching #showTools{display:block;position:absolute;z-index:5;right:10px;bottom:54px;padding:8px 11px;background:#f7faffed;color:#305386;font-size:11px;box-shadow:0 1px 7px #12346226}
+ #foot #row #tabs button,#foot #row #switches button,#foot #paceBar button{min-height:30px}
+ #foot #paceBar #seek{height:30px}
+ #foot #row.scenes #player button{min-height:28px}
+ #bar #summary{top:50%;transform:translateY(-50%);line-height:1.1}
+}
+@media (max-width:520px) and (min-height:740px) and (orientation:portrait) {
+ html:not(.inlineLab) #bar #summary {top:calc(64px + min(4vh,36px))}
+ html:not(.inlineLab) #foot {justify-content:flex-end;gap:12px;padding-bottom:10px;box-sizing:border-box}
+ html:not(.inlineLab) #foot #evidence {margin-bottom:min(3vh,28px)}
+}
+@media(max-width:420px) and (min-height:521px){
+ html:not(.inlineLab){--bottom:270px}
+ #foot #row:not(.scenes) #switches:not(.later){display:flex;flex-flow:row wrap;justify-content:center;gap:4px}
+ #foot #row #switches:not(.later) button{flex:0 0 calc(25% - 4px);min-height:34px;font-size:11px;padding:4px 1px;letter-spacing:0}
+ #foot #row #switches:not(.later) button:before{display:inline-block;width:8px;height:8px;margin:0 4px 0 0;background:#98a6ba}
+ #foot #row #switches:not(.later) button[aria-pressed=true]:before{background:#168677}
+ #foot #row #tabs button{min-height:32px}
+ #foot #row #tabs{padding:2px}
+}
+@media(max-width:350px) and (min-height:521px){
+ #foot #row #switches:not(.later) button{font-size:10px}
+}
+
+@media (orientation:landscape) and (max-height:520px) and (max-width:1024px){
+ #foot #row #testbar{gap:3px;padding:1px 2px}
+ #foot #row #testbar button{box-sizing:border-box;min-width:44px;min-height:36px;padding:3px 5px;font-size:11px}
+ #foot #row #tabs button,#foot #row #switches button,#foot #paceBar button{min-height:34px}
+ #foot #paceBar #reset,#foot #paceBar #speed{min-width:36px}
+}
+@media (orientation:landscape) and (max-height:360px){
+ #foot #row #testbar button{min-height:32px;font-size:10px;padding:2px 3px}
+ #foot #row #tabs button,#foot #row #switches button,#foot #paceBar button{min-height:30px}
+}
+@media (max-width:730px) and (min-height:521px){
+ #foot #row #testbar button{min-width:42px;min-height:38px}
+}
+@media (max-width:420px){
+ #foot #paceBar .seg button{font-size:11px;padding-inline:5px}
+ #foot #paceBar{column-gap:3px}
+}
+@media (max-width:360px){
+ #foot #paceBar .seg button{font-size:10px;padding-inline:2px}
+ #foot #paceBar{column-gap:1px}
+ #foot #paceBar #clock{font-size:10px}
+ #foot #paceBar #play{min-width:44px;padding-inline:3px}
+}
+</style>
+<style>
+@font-face{font-family:'Newsreader Body';font-weight:200 800;font-display:swap;src:url(/fonts/newsreader-body-normal.woff2)}
+:root{--prose-font:Raleway,system-ui,sans-serif;--prose-axes:normal}
+:root[data-g4="v2"]{--prose-font:'Newsreader Body',Georgia,serif;--prose-axes:"opsz" 15.5}
+body,button,#summary,#step,#evidence strong,.tag,#brand small,#clock{
+  font-optical-sizing:none;
+  font-variation-settings:var(--prose-axes);
+}
+#brand small{font-family:var(--prose-font)}
+#clock{font-variant-numeric:tabular-nums}
+h1,#brand,#cadTitle{
+  font-family:'Fraunces Full',Georgia,serif;
+  font-optical-sizing:none;
+  font-variation-settings:"SOFT" 40,"WONK" 0,"opsz" 30;
+}
+
+/* Tour typography, including the standalone player. */
+#brand small, #summary #step {font-size:12px}
+#foot #paceBar #clock {font-size:12px}
+#foot #row :is(#tabs,#switches,#testbar,#player) button, #foot nav button,
+#foot #paceBar .seg button {font-size:13px}
+@media (max-width:730px), (max-height:520px) {
+  #brand small, #summary #step {font-size:10px}
+  #foot #paceBar #clock {font-size:11px}
+  #foot #row #tabs button {font-size:11px}
+  #foot #row :is(#switches,#testbar,#player) button, #foot #row.scenes #player button,
+  #foot #row #switches:not(.later) button, #foot nav button,
+  #foot #paceBar .seg button, #bar #views button {font-size:12px}
+  #foot #evidence, #evidence .compareLoads.gripLimits, #evidence .gapInfo,
+  #evidence .lessons, #evidence .lessons button, #evidence #recap,
+  #evidence .simData button, #evidence .trial, #float .tag {font-size:12px}
+}
+@media (max-width:360px) {
+  #foot #paceBar .seg button {font-size:10px}
+  #foot #row.scenes #player button, #foot nav button {font-size:11px}
+}
+</style>
+<script>
+(() => {
+  const root = document.documentElement;
+  if (window.parent !== window && document.referrer && new URL(document.referrer).origin === location.origin) {
+    const host = parent.document.documentElement;
+    const sync = () => { root.dataset.g4 = host.dataset.g4 || 'v1'; };
+    sync();
+    new MutationObserver(sync).observe(host, {attributes:true, attributeFilter:['data-g4']});
+    return;
+  }
+  const sync = () => {
+    let choice = new URLSearchParams(location.search).get('g4');
+    try { choice ??= JSON.parse(localStorage.getItem('site-fonts'))?.g4; } catch {}
+    root.dataset.g4 = choice === 'v2' ? 'v2' : 'v1';
+  };
+  sync();
+  window.addEventListener('storage', sync);
+})();
+</script>
+<canvas></canvas><div id="float"><div id="cross" hidden><small>Cross section</small><div><b>Solid</b><b>Hollow</b></div></div></div><header><small>3.1　/　MOTION</small><h1>Robotics Lab</h1>Drag to rotate　·　Scroll or pinch to zoom</header>
+<nav><button class="selected">Studio</button><button>Robot</button><button>Design</button><button>Print</button><button>Shelf</button><button>Tools</button><button>Bench</button><button>Window</button><button aria-label="Zoom out">−</button><button aria-label="Zoom in">＋</button></nav>
+<script>
+let failed=false
+const watchdog=setTimeout(fail,35000)
+if(window!==top)parent.postMessage({kind:'lab',boot:true},'*')
+function fail(){
+ if(failed)return
+ failed=true
+ clearTimeout(watchdog)
+ if(window!==top)parent.postMessage({kind:'lab',failed:true},'*')
+ else location.replace('/?video=1#research')
+}
+async function loadData(){
+ const files={"model": "lab-assets/model-abe9a4552435.bin", "ao": "lab-assets/ao-7e723867cc72.bin", "room": "lab-assets/room-fa38b032fccb.webp", "surface": "lab-assets/surface-82f3b6012b24.webp", "atlas": "lab-assets/atlas-fb80fe35cbad.webp"}
+ async function binary(url){
+  const response=await fetch(url)
+  if(!response.ok||!response.body)throw Error('Missing binary')
+  const stream=response.body.pipeThrough(new DecompressionStream('gzip'))
+  return new Uint8Array(await new Response(stream).arrayBuffer())
+ }
+ async function texture(key){
+  const img=new Image()
+  img.src=files[key]
+  await img.decode()
+  window[key+'URL']=img.src
+  return img
+ }
+ const [model,ao,...images]=await Promise.all([binary(files.model),binary(files.ao),
+  texture('room'),texture('surface'),texture('atlas')])
+ window.readyTextures=images
+ return [model,ao]
+}
+function loadScript(url){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.onload=resolve;script.onerror=reject;script.src=url;document.head.append(script)
+ })
+}
+
+(async()=>{
+ const probe=document.createElement('canvas')
+ const gl=probe.getContext('webgl2')||probe.getContext('webgl')
+ if(!gl)throw Error('WebGL unavailable')
+ gl.getExtension('WEBGL_lose_context')?.loseContext()
+ if(!window.DecompressionStream)throw Error('gzip unsupported')
+ const [[model,ao]]=await Promise.all([loadData(),loadScript('lab-assets/three-1d6ccb52b170.js')])
+ if(!model||!ao||!window.THREE)throw Error('Missing resources')
+ window.modelBytes=model;window.aoBytes=ao
+ window.addEventListener('error',fail,{once:true})
+ await loadScript("lab-assets/steady.js?v=guided")
+ clearTimeout(watchdog)
+ window.removeEventListener('error',fail)
+ for(const key of ['readyTextures','modelReady','aoReady','modelBytes','aoBytes','roomURL','surfaceURL','atlasURL'])delete window[key]
+})().catch(fail)
+</script>

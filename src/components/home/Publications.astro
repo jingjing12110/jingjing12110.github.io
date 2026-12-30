@@ -1,0 +1,314 @@
+---
+import {resourceIcons as icons} from '../../lib/resourceIcons';
+import LibraryIcon from '../common/LibraryIcon.astro';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import {papers, profile} from '../../lib/data';
+
+// The longest SMIL interval is one full pass, including multi-example teasers.
+function cycleMs(figure: string) {
+  const svg = readFileSync('public' + figure, 'utf8');
+  const durations = Array.from(svg.matchAll(/dur="([\d.]+)s"/g), m => Number(m[1]));
+  return Math.max(0, ...durations) * 1000 || undefined;
+}
+
+const filters = ['Selected', 'Agents', 'Reasoning', 'MLLMs · VLAs', 'VLMs', 'GNNs', 'All'];
+const venues: Record<string, string> = {
+  NeurIPS: 'Advances in Neural Information Processing Systems',
+  KBS: 'Knowledge-Based Systems',
+  ICCV: 'IEEE/CVF International Conference on Computer Vision',
+  PR: 'Pattern Recognition',
+  IJCV: 'International Journal of Computer Vision',
+  TITS: 'IEEE Transactions on Intelligent Transportation Systems',
+  CVPR: 'IEEE/CVF Conference on Computer Vision and Pattern Recognition',
+  TPAMI: 'IEEE Transactions on Pattern Analysis and Machine Intelligence',
+  TMM: 'IEEE Transactions on Multimedia',
+  'ACM MM': 'ACM International Conference on Multimedia',
+  TIP: 'IEEE Transactions on Image Processing',
+  ICVES: 'IEEE International Conference on Vehicular Electronics and Safety'
+};
+
+---
+<section id="publications">
+  <h2>Publications</h2>
+  <span class="sr-only" role="status" id="publications-status"></span>
+  <div id="filters" class="section-tabs" role="group" aria-label="Filter publications">
+    {filters.map((topic) => (
+      <button type="button" data-topic={topic} aria-pressed={topic === 'Selected'} aria-controls="list">
+        <span aria-hidden="true">
+          {topic === 'Selected' ? (
+            <svg width="15" height="15" viewBox="0 0 24 24">
+              <path fill="#f4b942" stroke="#d99a28" stroke-width="1.3" stroke-linejoin="round" d="M12 1.8l3.3 6.6 7.3 1.1-5.3 5.2 1.3 7.2-6.6-3.4-6.6 3.4 1.3-7.2-5.3-5.2 7.3-1.1Z"/>
+              <path fill="#ffd875" d="M12 3.3v10.1L6.3 20.7l1.1-6.2-4.6-4.6 6.3-.9Z"/>
+            </svg>
+          ) : topic === 'Agents' ? (
+            <svg width="16" height="16" viewBox="0 0 24 24">
+              <path d="M12 4v4M2 12v4m20-4v4" stroke="#43aaa0" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="12" cy="3.5" r="2.3" fill="#43aaa0"/>
+              <rect x="3" y="6.5" width="18" height="14.5" rx="4.5" fill="#5085ce"/>
+              <rect x="6" y="10" width="12" height="6.5" rx="3" fill="#fff"/>
+              <path d="M9.3 12.6v1.4m5.4-1.4v1.4" stroke="#315580" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          ) : topic === 'MLLMs · VLAs' ? (
+            <svg width="16" height="16" viewBox="0 0 24 24">
+              <path fill="#a17acb" d="M11.4 5a3 3 0 0 0-5.9.1A4 4 0 0 0 2.6 11a4.6 4.6 0 0 0 1.6 7.6c.8 4.6 7.2 4.3 7.2-.2Z"/>
+              <path fill="#d78fb1" d="M12.6 5a3 3 0 0 1 5.9.1 4 4 0 0 1 2.9 5.9 4.6 4.6 0 0 1-1.6 7.6c-.8 4.6-7.2 4.3-7.2-.2Z"/>
+              <path d="M5 11h3v5m11-3h-3V8" stroke="white" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <circle cx="8" cy="16" r="1.6" fill="white"/>
+              <circle cx="16" cy="8" r="1.6" fill="white"/>
+            </svg>
+          ) : topic === 'Reasoning' ? (
+            <svg width="17" height="17" viewBox="1 1 22 22">
+              <circle cx="13" cy="10" r="4.5" fill="#ffb34d"/>
+              <path fill="#526f92" d="M13 8.58c.78 0 1.44.61 1.44 1.42s-.66 1.44-1.44 1.44s-1.42-.66-1.42-1.44s.61-1.42 1.42-1.42M13 3c3.88 0 7 3.14 7 7c0 2.8-1.63 5.19-4 6.31V21H9v-3H8c-1.11 0-2-.89-2-2v-3H4.5c-.42 0-.66-.5-.42-.81L6 9.66A7.003 7.003 0 0 1 13 3m3 7c0-.16 0-.25-.06-.39l.89-.66c.05-.04.09-.18.05-.28l-.8-1.36c-.05-.09-.19-.14-.28-.09l-.99.42c-.18-.19-.42-.33-.65-.42L14 6.19c-.03-.14-.08-.19-.22-.19h-1.59c-.1 0-.19.05-.19.19l-.14 1.03c-.23.09-.47.23-.66.42l-1.03-.42c-.09-.05-.17 0-.23.09l-.8 1.36c-.05.14-.05.24.05.28l.84.66c0 .14-.03.28-.03.39c0 .13.03.27.03.41l-.84.65c-.1.05-.1.14-.05.24l.8 1.4c.06.1.14.1.23.1l.99-.43c.23.19.42.29.7.38l.14 1.08c0 .09.09.17.19.17h1.59c.14 0 .19-.08.22-.17l.16-1.08c.23-.09.47-.19.65-.37l.99.42c.09 0 .23 0 .28-.1l.8-1.4c.04-.1 0-.19-.05-.24l-.83-.65z"/>
+            </svg>
+          ) : topic === 'VLMs' ? (
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M14 6h8v2h-8zm0 5h8v2h-8zm0 5h8v2h-8z"/>
+              <rect x="1" y="5" width="11.5" height="14" rx="2" fill="#669bce"/>
+              <circle cx="4.4" cy="8.6" r="1.7" fill="#ffdc78"/>
+              <path d="M1 15l3.4-3.3 2.3 2 3-4 2.8 3.7V17q0 2-2 2H3q-2 0-2-2Z" fill="#448b78"/>
+              <path d="M1 15l3.4-3.3 6.1 7.3H3q-2 0-2-2Z" fill="#9bc986"/>
+            </svg>
+          ) : topic === 'GNNs' ? (
+            <svg width="17" height="17" viewBox="0 0 32 32">
+              <path d="M12 7L16 16 25 13M7 24L16 16 25 23" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="7" r="4" fill="#558bd4"/>
+              <circle cx="25" cy="13" r="4" fill="#459e92"/>
+              <circle cx="7" cy="24" r="4" fill="#459e92"/>
+              <circle cx="25" cy="23" r="4" fill="#558bd4"/>
+              <circle cx="16" cy="16" r="4" fill="#e89945"/>
+            </svg>
+          ) : <LibraryIcon />}
+        </span> {topic}
+      </button>
+    ))}
+  </div>
+  <div id="list">
+    {papers.map((p, index) => {
+      const link = p.arxiv ? 'https://arxiv.org/abs/' + p.arxiv : p.url || p.pdf;
+      const preprint = p.venue === 'arXiv';
+      const venue = venues[p.venue];
+      const figure = p.teaser || p.figure;
+      const still = p.teaser?.replace(/\/teasers\/([^/]+)\.svg$/, '/posters/$1.webp');
+      const poster = still && still !== figure && existsSync('public' + still) ? still + '?v=' + createHash('sha256').update(readFileSync('public' + still)).digest('hex').slice(0, 10) : undefined;
+      const links = [
+        ['Paper', link],
+        ['Code', p.code || p.github],
+        ['Project', p.project || p.website],
+        ['Dataset', p.dataset],
+      ];
+      return <Fragment>
+      {papers[index - 1]?.year !== p.year && <h3 class="year year-heading">{p.year}</h3>}
+      <article id={p.id} data-first-author={p.authors.startsWith(profile.name) || undefined}
+        data-topics={JSON.stringify(p.topics)} hidden={!p.topics.includes('Selected')}>
+        <div class="media">
+          {figure && <a href={figure} aria-label={'View figure for ' + p.title}>
+            <img src={poster || figure} data-poster={poster} data-cycle={poster ? cycleMs(figure) : undefined} alt="" loading="lazy" decoding="async"/>
+            <svg class="expand" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/>
+            </svg>
+          </a>}
+        </div>
+        <div>
+          <small>
+            <span aria-hidden="true">🔎</span>
+            <span>{p.question}</span>
+          </small>
+          <h3><svg class="pub-marker" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor">
+            <path d="M9 0l4 4-4 4-4-4z M4 5l4 4-4 4-4-4z M14 5l4 4-4 4-4-4z M9 10l4 4-4 4-4-4z"/>
+          </svg><span class="paper-title">{p.title}</span></h3>
+          <span class="paper-authors">
+            {p.authors.split('∗').map((part, index) => <Fragment>
+              {index > 0 && <sup>∗</sup>}{part.split(profile.name).map((s,i) => <Fragment>{i>0 && <strong>{profile.name}</strong>}{s}</Fragment>)}
+            </Fragment>)}
+          </span>
+          {p.authors.includes('∗') && <span class="contribution-inline">{' ('}<sup>∗</sup>&nbsp;Equal&nbsp;contribution)</span>}
+          <div class="venue"><em>
+            {venue ? <Fragment>{venue}{' '}<b>({p.venue})</b></Fragment> : preprint ? 'arXiv preprint' : p.venue}, {p.year}
+          </em>{p.award && <span><i aria-hidden="true">·</i>{p.award}</span>}</div><footer>{links.filter(([,url]) => url).map(([label,url]) =>
+            <a href={url} data-resource={label}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={icons[label]}/></svg>
+              {label}
+            </a>)}
+          </footer>
+        </div>
+      </article>
+      </Fragment>
+    })}
+  </div>
+  <dialog aria-label="Publication figure">
+    <button type="button" class="close" aria-label="Close figure" title="Close (Esc)" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+    <div class="figure-view">
+      <div class="surface"><img alt="" /></div>
+    </div>
+    <div class="controls" hidden>
+      <button type="button" class="restart" aria-label="Replay" title="Replay (R)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+      </button>
+      <button type="button" class="toggle" aria-label="Pause" title="Pause (Space)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="pause"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="play"><path d="M6 4l13 8-13 8Z" fill="currentColor"/></svg>
+      </button>
+      <input type="range" min="0" step="0.01" value="0" aria-label="Animation position" />
+      <span class="clock"></span>
+    </div>
+  </dialog>
+</section>
+<script>import '../../scripts/publications.js';</script>
+
+<style>
+  @media (max-width:350px) {
+    #filters { column-gap:8px; }
+  }
+  #publications { container-type:inline-size; }
+  .expand {
+    position:absolute; top:-6px; right:-5px; width:22px; height:22px; box-sizing:border-box;
+    padding:3px; color:var(--primary); background:#fffffff0; border-radius:6px;
+    box-shadow:0 1px 5px #162d501c; opacity:0; pointer-events:none;
+  }
+  .media a:focus-visible { outline:2px solid var(--link); outline-offset:2px }
+  .media a:focus-visible .expand { opacity:1 }
+  @media (hover:hover) and (pointer:fine) {
+    .media a:hover .expand { opacity:1 }
+  }
+  @media (hover:none),(pointer:coarse) { .expand { opacity:.84 } }
+  .media a:active .expand { opacity:1; background-color:#dae9fa }
+  @media (prefers-reduced-motion:no-preference) {
+    .expand { transition:opacity 180ms ease-out, background-color 180ms ease-out }
+    .media a:active .expand { transition-duration:90ms }
+  }
+  dialog {
+    width:min(92vw,840px); max-width:96vw; border:0; padding:16px; overflow:visible;
+    border-radius:16px; color:#52657d; background:white;
+  }
+  dialog::backdrop { background:rgba(13,23,47,.68) }
+  dialog button {
+    display:grid; place-items:center; width:36px; height:36px; border:0; padding:0;
+    border-radius:8px; color:inherit; background:transparent; cursor:pointer;
+  }
+  dialog button:is(:hover,:focus-visible) { color:var(--primary); background:#eaf2fc }
+  dialog button svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+  dialog .close { position:absolute; right:0; bottom:calc(100% + 6px); border-radius:50%; background:white }
+  .close svg { width:20px; height:20px }
+  .figure-view { overflow:hidden; touch-action:none }
+  .surface { transform-origin:0 0 }
+  .surface :global([hidden]) { display:none !important }
+  .surface img, .surface :global(iframe) {
+    display:block; width:100%; margin:0; border:0; max-height:calc(100dvh - 190px); object-fit:contain; pointer-events:none;
+  }
+  .surface :global(iframe) { aspect-ratio:5/3; height:auto }
+  .figure-view.ready { cursor:pointer }
+  .controls:not([hidden]) {
+    display:flex; align-items:center; gap:4px; border-top:1px solid #e7edf5; margin-top:10px; padding:7px 4px 0;
+  }
+  .toggle[aria-label="Pause"] .play, .toggle[aria-label="Play"] .pause { display:none }
+  .clock { font:500 12px/1.4 var(--body); font-variant-numeric:tabular-nums; color:#667386; white-space:nowrap }
+  input[type=range] {
+    flex:1; min-width:0; margin:0 10px; height:36px; cursor:pointer; appearance:none;
+    background:linear-gradient(to right,#558bd4 var(--progress,0%),#e3eaf3 var(--progress,0%)) center/100% 4px no-repeat;
+  }
+  input::-webkit-slider-thumb { appearance:none; width:10px; height:10px; border-radius:50%; background:#477cc2 }
+  input::-moz-range-thumb { width:10px; height:10px; border:0; border-radius:50%; background:#477cc2 }
+  @media (max-width:600px), (pointer:coarse) {
+    dialog { width:min(calc(100vw - 12px),840px); max-width:none; padding:6px; border-radius:12px }
+    dialog button { width:44px; height:44px }
+    .controls:not([hidden]) { margin-top:5px; padding-top:2px; gap:0 }
+    input[type=range] { height:44px; margin:0 8px }
+    .surface img, .surface :global(iframe) { max-height:calc(100dvh - 176px) }
+  }
+  #publications { --list-start-gap:16px; }
+  @media (max-width:850px) {
+    #publications { --list-start-gap:14px; }
+  }
+  #publications:not(.show-all) #list article:nth-child(1 of article:not([hidden])) {
+    padding-top:var(--list-start-gap);
+  }
+  #list article {
+    display:grid; grid-template-columns:min(32%,272px) minmax(0,1fr); gap:20px;
+    align-items:center; padding:16px 0; border:0; color:#667386; font-size:13px;
+  }
+  #publications:not(.show-all) #list article:not([hidden]) ~ article { border-top:1px solid #e7edf5; }
+  .media a { display:block; position:relative; cursor:zoom-in; }
+  .media img {
+    display:block; width:100%; height:auto; aspect-ratio:5 / 3;
+    object-fit:contain; margin:0; border-radius:5px;
+  }
+  #publications #list small {
+    position:relative; display:flex; gap:6px; width:fit-content; max-width:100%;
+    padding:4px 12px; border-radius:14px 14px 14px 0;
+    background:linear-gradient(100deg,var(--question-start),var(--question-end));
+    color:var(--text); font-size:13px; font-weight:600;
+  }
+  #list small span { text-wrap:balance; }
+  small::after {
+    content:''; position:absolute; left:0; bottom:-4px;
+    border-top:5px solid var(--question-start); border-right:7px solid transparent;
+  }
+  #list article h3 { margin:8px 0 4px; color:var(--heading); font-size:15.5px; line-height:1.3; }
+  .paper-authors { font-family:var(--authors); font-weight:450; color:var(--text); }
+  .venue { margin-top:2px; color:#495466; }
+  .venue b { font-weight:550; font-style:italic; }
+  .venue span { display:inline-block; white-space:nowrap; letter-spacing:0; }
+  .venue span i { margin-inline:.38em; font-style:normal; color:#798391; }
+  footer { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .year, .pub-marker { display:none; }
+  .show-all #list .year:first-child { margin-top:var(--list-start-gap); }
+  .show-all #list .year {
+    display:block; margin:20px 0 0; padding-bottom:5px;
+    border-bottom:1px solid #dfe5f0;
+  }
+  .show-all #list article + .year { margin-top:24px; }
+  .show-all #list article + article { padding-top:14px; }
+  .show-all #list article {
+    display:block; padding:10px 0 0 var(--indent); --indent:17px; border:0;
+    line-height:1.45; overflow-wrap:anywhere;
+  }
+  .show-all #list .media, #publications.show-all #list small { display:none; }
+  .show-all #list article h3 { position:relative; margin:0 0 2px; font-size:14px; }
+  .show-all #list article { position:relative; isolation:isolate; }
+  .show-all #list article::before {
+    content:""; position:absolute; inset:7px -10px -7px -11px;
+    z-index:-1; pointer-events:none; border-radius:6px;
+    background:#f4f8fe; opacity:0;
+  }
+  .show-all #list .year + article::before { top:3px; }
+  .show-all #list article:has(a:focus-visible)::before { opacity:1; }
+  @media (hover:hover) and (pointer:fine) {
+    .show-all #list article:hover::before { opacity:1; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .show-all #list article::before { transition:opacity 180ms ease-out; }
+  }
+  .show-all .pub-marker {
+    display:block; position:absolute; left:calc(-1 * var(--indent));
+    top:0.5lh; transform:translateY(-50%); width:10px; height:10px;
+    color:var(--primary);
+  }
+  .show-all .venue { display:inline; margin:0 12px 0 0; }
+  .show-all .venue::before { content:""; display:block; }
+  .show-all footer { display:inline; }
+  #publications.show-all #list footer a:not(:last-child) { margin-right:6px; }
+  @media (max-width:850px) {
+    #publications.show-all #list footer { margin-top:0; }
+    #publications #list footer a[data-resource] { background-clip:padding-box; }
+  }
+  @container (640px < width <= 760px) {
+    #list article { grid-template-columns:224px minmax(0,1fr); gap:16px; }
+  }
+  @container (max-width:310px) {
+    .media .expand { right:0; }
+    .show-all #list article::before { right:0; }
+  }
+  @container (max-width:640px) {
+    .show-all .venue { margin-right:0; }
+    .show-all #list footer { display:flex; gap:6px; }
+    #publications.show-all #list footer a:not(:last-child) { margin-right:0; }
+    #list article { grid-template-columns:1fr; gap:12px; }
+    .media:not(:has(img)) { display:none; }
+    .media:has(img) { width:min(100%,300px); margin:auto; }
+    .media img { height:auto; aspect-ratio:5 / 3; }
+  }
+</style>

@@ -1,0 +1,60 @@
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/lora-latin-wght-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/literata-latin-wght-italic.woff2') format('woff2');
+}
+
+:root {
+  --question-start: #f3f0ff;
+  --question-end: #eaf4ff;
+  --question-font: 'Lora', Georgia, serif;
+  --question-emphasis: 550;
+  --paper-question-weight: 500;
+}
+:root[data-g5="follow"] {
+  --question-font:var(--prose-font);
+}
+:root[data-g5="follow"] :is(.static-question,.dynamic-question,#list small span:last-child) {
+  font-optical-sizing:none;
+  font-variation-settings:var(--prose-axes);
+}
+:root[data-g5="v2"] {
+  --question-font: 'Literata', Georgia, serif;
+  --question-emphasis: 500;
+  --paper-question-weight: 450;
+}
+
+#research .research-question :is(.static-question, .dynamic-question),
+#publications #list article small > span:last-child {
+  font-family: var(--question-font);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  word-spacing: .02em;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+#research .research-question :is(.static-question, .dynamic-question) b {
+  font-weight: var(--question-emphasis);
+}
+#publications #list article small > span:last-child {
+  font-weight: var(--paper-question-weight);
+  font-size: 13.5px;
+  /* Keep the original 13px caption rhythm and spacing. */
+  line-height: 18.85px;
+  word-spacing: 0.26px;
+}
+@media (max-width: 850px) {
+  #publications #list article small > span:last-child {
+    font-size: 14px;
+  }
+}

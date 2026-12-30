@@ -1,0 +1,11 @@
+---
+import {profile} from '../../lib/data';
+import Layout from '../../layouts/BaseLayout.astro';
+import Hub from '../../components/hub/Hub.astro';
+---
+<Layout
+  title={`Knowledge Hub | ${profile.name}`}
+  description={`Explore research notes, talks, tutorials, and open-source projects by ${profile.name} and the ${profile.group}.`}
+>
+  <Hub/>
+</Layout>

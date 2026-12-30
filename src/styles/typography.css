@@ -1,0 +1,352 @@
+@font-face { font-family: 'EB Garamond'; font-weight: 400 800; font-style: italic; font-display: swap; src: url('/fonts/eb-garamond-latin-wght-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('/fonts/fraunces-latin-standard-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400 800; font-display: swap; src: url('/fonts/fraunces-latin-standard-italic.woff2') format('woff2'); }
+/* Scheme B. Reference: daeunni.github.io/assets/css/main.css */
+html {
+  --name:var(--display);
+  --affiliation:var(--body);
+  --tagline:var(--body);
+  --contact:var(--body);
+  --navigation:var(--body);
+  --subheads:var(--display);
+  --titles:'Newsreader', Georgia, serif;
+  --authors:var(--body);
+  --labels:var(--body);
+  --actions:var(--body);
+  font-size:14px;
+  -webkit-text-size-adjust:100%;
+  --display:'Fraunces', Georgia, serif;
+  --body:'Raleway', system-ui, -apple-system, sans-serif;
+}
+html body {
+  --font:var(--body);
+  font:400 13.5px/1.6 var(--body);
+  font-variant-numeric:lining-nums;
+  letter-spacing:normal;
+}
+html :is(b,strong) {font-weight:700}
+html :is(h1,h2,h3,h4) {font-family:var(--display);line-height:1.15}
+html .profile-name {font-size:2rem;font-weight:750;letter-spacing:-.03em}
+html :is(h2,h1:where(.page-title)) {font-size:1.45rem;font-weight:650;letter-spacing:-.01em}
+html h3 {font-size:1.1rem;font-weight:650}
+html nav a {font-size:.86rem;font-weight:600}
+html aside {font-size:.88rem;font-weight:600}
+html aside b {font-weight:600}
+html aside p {font:400 .86rem/1.35 var(--body)}
+html aside a {font-size:.86rem;font-weight:600}
+html #about p {font-size:1rem}
+html .topic {font-size:.88rem}
+html .topic h3 {line-height:1.6}
+html .news time {font:700 1.1rem/1.6 var(--display)}
+html .news div {font-size:.96rem}
+html main button {font:600 .88rem/1.6 var(--body)}
+html article {font-size:.89rem;line-height:1.6}
+html :is(article,#story) h3 {font-size:1.1rem;font-weight:600;line-height:1.3}
+html :is(article,#story) small {font-size:.88rem;font-weight:400}
+html #list article div:nth-child(2) small {font-size:.84rem;font-weight:600;line-height:1.4}
+html :is(article footer,#story) a {font-size:.8rem;font-weight:700;letter-spacing:.02em}
+html :is(.hero-alias,.scene-hint) {font-family:'Gaegu',cursive}
+@media(max-width:860px){
+  html nav a {font-size:1rem}
+}
+@media(max-width:640px){
+  html .profile-name {font-size:1.6rem}
+  html aside {font-size:.85rem}
+  html aside p {font-size:.84rem}
+  html aside a {font-size:.88rem}
+  html .news div {font-size:.93rem}
+}
+html aside {font-family:var(--affiliation)}
+html aside .profile-name {font-family:var(--name)}
+html aside p {font-family:var(--tagline)}
+html aside a {font-family:var(--contact);overflow-wrap:anywhere}
+html nav {font-family:var(--navigation)}
+html main :is(h3,h4) {font-family:var(--subheads)}
+html main time.timeline-date {
+  font-family:var(--body);
+  font-size:13.5px;
+  font-weight:550;
+  color:#526681;
+}
+html main h3.year-heading {
+  font:600 16.5px/20.8px var(--display);
+  letter-spacing:-0.08px;
+  color:var(--heading);
+}
+html :is(article h3,#story h3) {font-family:var(--titles)}
+html article {font-family:var(--authors)}
+html main :is(time,small) {font-family:var(--labels)}
+html main :is(button,summary,a:not(aside a,h3 a,h2 a,p a)) {font-family:var(--actions)}
+
+
+/* Balanced, with a smaller mobile heading scale. */
+html:not([data-size-preview]) :is(aside .profile-name) {font-size:25px}
+html:not([data-size-preview]) :is(aside) {font-size:14px}
+html:not([data-size-preview]) :is(aside p) {font-size:15px}
+html:not([data-size-preview]) :is(aside a) {font-size:13px}
+html:not([data-size-preview]) :is(nav a) {font-size:14.5px}
+@media (min-width:851px) {
+  html:not([data-size-preview]) :is(nav a) {font-size:15px}
+}
+html:not([data-size-preview]) :is(main :is(h2,h1:where(.page-title))) {font-size:24px}
+html:not([data-size-preview]) :is(main h3):not(:where(.year-heading)) {font-size:18px}
+html:not([data-size-preview]) :is(body, #about p, .news div, .topic, #story p) {font-size:15.5px}
+html:not([data-size-preview]) :is(article h3, #story h3) {font-size:17.5px}
+html:not([data-size-preview]) :is(article) {font-size:14px}
+html:not([data-size-preview]) :is(article small, #story small, #list article div:nth-child(2) small) {font-size:13px}
+html:not([data-size-preview]) :is(.news time) {font-size:15px}
+html:not([data-size-preview]) :is(article footer a, #story a, main > div > a, main > div > footer a) {font-size:13px}
+html:not([data-size-preview]) :is(main button, main summary) {font-size:13.5px}
+@media(max-width:640px){
+  html:not([data-size-preview]) aside .profile-name {font-size:24px}
+}
+@media(max-width:850px){
+  html:not([data-size-preview]) main :is(h2,h1:where(.page-title)) {font-size:23px}
+  html:not([data-size-preview]) main :is(h1.detail-heading,#paper-detail h2) {font-size:22px}
+}
+
+/* Balanced weights */
+html:not([data-weight-preview]) :is(aside .profile-name) {font-weight:600}
+html:not([data-weight-preview]) :is(aside,aside b) {font-weight:550}
+html:not([data-weight-preview]) :is(aside p) {font-weight:450}
+html:not([data-weight-preview]) :is(aside a) {font-weight:500}
+html:not([data-weight-preview]) :is(nav a) {font-weight:600}
+html:not([data-weight-preview]) :is(main :is(h2,h1:where(.page-title))) {font-weight:625}
+html:not([data-weight-preview]) main :is(h1.detail-heading,#paper-detail h2) {font-weight:600}
+html:not([data-weight-preview]) :is(main h3):not(:where(.year-heading)) {font-weight:600}
+html:not([data-weight-preview]) :is(body,#about p,.news div,.topic,#story p) {font-weight:450}
+html:not([data-weight-preview]) :is(article h3,#story h3) {font-weight:600}
+html:not([data-weight-preview]) :is(article) {font-weight:450}
+html:not([data-weight-preview]) :is(article strong) {font-weight:700}
+html:not([data-weight-preview]) :is(article small,#story small) {font-weight:550}
+html:not([data-weight-preview]) :is(#list article div:nth-child(2) small) {font-weight:550}
+html:not([data-weight-preview]) :is(.news time) {font-weight:600}
+html:not([data-weight-preview]) :is(article footer a,#story a,main > div > a,main > div > footer a) {font-weight:600}
+html:not([data-weight-preview]) :is(main button,main summary) {font-weight:600}
+html:not([data-weight-preview]) main .section-tabs > button {font-weight:550}
+html:not([data-weight-preview]) main :is(#hub .more, a[data-resource], a.back) {font-weight:550}
+
+/* Balanced spacing */
+html:not([data-spacing-preview]) :is(aside .profile-name) {letter-spacing:-0.025em;line-height:1.15}
+html:not([data-spacing-preview]) :is(aside,aside b) {letter-spacing:0.005em;line-height:1.5}
+html:not([data-spacing-preview]) :is(aside p) {letter-spacing:0.005em;line-height:1.5}
+html:not([data-spacing-preview]) :is(aside a) {letter-spacing:0em;line-height:1.5}
+html:not([data-spacing-preview]) :is(nav a) {letter-spacing:0.015em;line-height:1.45}
+@media (width < 851px) {
+  html:not([data-spacing-preview]) :is(nav a) {letter-spacing:.21px;line-height:20.3px}
+}
+html:not([data-spacing-preview]) :is(main :is(h2,h1:where(.page-title))) {letter-spacing:-0.015em;line-height:1.2}
+html:not([data-spacing-preview]) main :is(h1.detail-heading,#paper-detail h2) {line-height:1.25}
+html:not([data-spacing-preview]) :is(main h3):not(:where(.year-heading)) {letter-spacing:-0.005em;line-height:1.3}
+html:not([data-spacing-preview]) :is(.topic h3) {letter-spacing:-0.005em;line-height:1.35}
+html:not([data-spacing-preview]) :is(body,#about p,.news div,.topic,#story p) {letter-spacing:0.005em;line-height:1.65}
+html:not([data-spacing-preview]) :is(article h3,#story h3) {letter-spacing:-0.005em;line-height:1.35}
+html:not([data-spacing-preview]) :is(article,article strong) {letter-spacing:0.005em;line-height:1.5}
+html:not([data-spacing-preview]) :is(article small,#story small) {letter-spacing:0.015em;line-height:1.45}
+html:not([data-spacing-preview]) :is(#list article div:nth-child(2) small) {letter-spacing:0.005em;line-height:1.45}
+html:not([data-spacing-preview]) :is(.news time) {letter-spacing:0.01em;line-height:1.6}
+html:not([data-spacing-preview]) :is(article footer a,#story a,main > div > a,main > div > footer a) {letter-spacing:0.015em;line-height:1.5}
+html:not([data-spacing-preview]) :is(main button,main summary) {letter-spacing:0.01em;line-height:1.45}
+html:not([data-spacing-preview]) main :is(.section-tabs > button, #hub .more) {line-height:20px}
+
+/* G3a requires Fraunces' SOFT and WONK axes. */
+@font-face {
+  font-family: 'Fraunces Full';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/fraunces-latin-full-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin-wght-italic-10.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader Body';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/newsreader-body-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader Body';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/newsreader-body-italic-10.woff2') format('woff2');
+}
+
+/* G1 and G2 */
+html #profile .profile-name, html main :is(h2,h1:where(.page-title)) {
+  font-family:'Fraunces Full',var(--display);
+  font-optical-sizing:none;
+  font-variation-settings:"SOFT" 90,"WONK" 1,"opsz" 60;
+}
+html #profile .profile-name {font-variation-settings:"SOFT" 90,"WONK" 1,"opsz" 100}
+html body #profile :is(p,.university,.institute,.institute a) {
+  font-family:var(--prose-font);
+  font-optical-sizing:none;
+  font-variation-settings:var(--prose-axes);
+}
+html body #profile :is(.group-link > span,.group-link small) {font-family:var(--titles)}
+#group .tagline {font-family:var(--prose-font);font-optical-sizing:none;font-variation-settings:var(--prose-axes);font-style:italic}
+html[data-g4="v2"] #group .tagline em {font-size:calc(1em + 2px)}
+
+/* G3a and G6c */
+html body main :is(.topic h3,#members h3,#collaborators h3,.join-us h3,.detail-copy h3,h3.year-heading),
+#about .positions-header strong, #researchLab #labIntro strong {
+  font-family: 'Fraunces Full', var(--display);
+  font-optical-sizing: none;
+  font-variation-settings: "SOFT" 40, "WONK" 0, "opsz" 30;
+}
+
+/* G3b and G3c */
+#research-projects .project strong {font-family:var(--titles)}
+html body main :is(.join-us li > strong:first-child,.detail-copy h4) {
+  font-family:'Fraunces Full',var(--display);
+  font-optical-sizing:none;
+  font-variation-settings:"SOFT" 20,"WONK" 0,"opsz" 16;
+  font-weight:550;
+}
+
+/* G4, G6f and G6g share prose settings without changing UI or caption typography. */
+:root {
+  --prose-size:15px;
+  --member-size:15.5px;
+  --compact-prose-size:14.5px;
+  --article-table-size:13.5px;
+  --prose-font:var(--body);
+  --prose-axes:normal;
+  --prose-numbers:oldstyle-nums;
+  --prose-features:"liga" 1,"lnum" 0;
+}
+:root[data-g4="v2"] {
+  --prose-size:15.5px;
+  --member-size:16px;
+  --compact-prose-size:15px;
+  --article-table-size:14px;
+  --prose-font:'Newsreader Body',Georgia,serif;
+  --prose-axes:"opsz" 15.5;
+  --prose-numbers:proportional-nums;
+  --prose-features:"liga" 1,"pnum" 1;
+}
+@media (max-width:850px) {
+  :root {--prose-size:15.5px}
+  :root[data-g4="v2"] {--prose-size:16px}
+}
+/* Standard copy only. News, Hub and the demo keep their own scales. */
+html body main :is(#about > p,#about .student-note,#research > p,#group > p,
+  .join-us p,.join-us li,.application dl,.application dd code,
+  #research-projects details p,#paper-detail .detail-copy :is(p,li)) {
+  font-size:var(--prose-size);
+}
+/* G6g C keeps the original prose line height and tracking. */
+html body main #members .member .person {
+  font-size:var(--member-size);
+  line-height:calc(var(--prose-size) * 1.65);
+  letter-spacing:calc(var(--prose-size) * -.005);
+  word-spacing:calc(var(--prose-size) * .02);
+}
+html body main #members .person .cn-name {
+  line-height:var(--prose-size);
+  letter-spacing:calc(var(--prose-size) * .06);
+  vertical-align:calc(var(--prose-size) * -.06);
+}
+html body main :is(#about > p,#about .student-note,#research > p,#news .event > span,
+  #hub .summary,#group > p,.join-us p,.join-us li,.application dl,.application dd code,
+  #members .person,#research-projects details p,.detail-copy :is(p,li,td,th,blockquote)) {
+  font-family:var(--prose-font);
+  font-optical-sizing:none;
+  font-variation-settings:var(--prose-axes);
+  letter-spacing:var(--copy-tracking,-.005em);
+  word-spacing:var(--copy-word-spacing,.02em);
+  font-kerning:normal;
+  font-variant-numeric:var(--prose-numbers);
+  font-variant-ligatures:common-ligatures;
+  font-feature-settings:var(--prose-features);
+}
+/* G4d C: keep the article's original tracking at the new sizes. */
+html body main .notes .prose :is(p,li,blockquote) {
+  --copy-tracking:-.07px;
+  --copy-word-spacing:.28px;
+}
+html body main .notes .prose :is(th,td) {
+  --copy-tracking:-.0644px;
+  --copy-word-spacing:.2576px;
+}
+/* G4b C: preserve the original News line boxes and spacing. */
+html body main #news .event > span {
+  font-size:var(--compact-prose-size);
+  line-height:22.475px;
+  letter-spacing:-.0725px;
+  word-spacing:.29px;
+}
+@media (max-width:767px) {
+  html body main #news .event > span {
+    line-height:21.7px;
+    letter-spacing:-.07px;
+    word-spacing:.28px;
+  }
+}
+html body main :is(#news .event,.application,.join-us li,.detail-copy) a:not(.details-link) {
+  font-family:var(--prose-font);
+}
+#research .keywords {
+  font-family:var(--prose-font);
+  font-optical-sizing:none;
+  font-variation-settings:var(--prose-axes);
+  font-style:normal;
+  letter-spacing:0;
+  word-spacing:0;
+  font-kerning:normal;
+  font-variant-numeric:lining-nums;
+  font-variant-ligatures:common-ligatures;
+}
+html[data-g4="v2"] #research .keywords {font-size:15px}
+
+/* G4 inline emphasis and article table headers */
+#research > p strong, .join-us p strong {color:var(--heading)}
+html body main :is(
+  #about > p strong, #about .student-note b, #research > p strong,
+  #group > p strong, .join-us p strong, .detail-copy :is(strong, th),
+  #news .event strong, #news a.preprint
+) {font-weight:600}
+
+html[data-g4="v2"] body main :is(
+  #about > p strong, #about .student-note b, #research > p strong,
+  #group > p strong, .join-us p strong, .detail-copy strong, #news .event strong
+):not(:where(a, button, th, h1, h2, h3, h4, h5, h6) *):not(:has(a)) {
+  font-weight:550;
+}
+
+/* G3b list titles use the G3a Fraunces axes at their own sizes. */
+html body main :is(#publications #list article h3, #hub article .title) {
+  font-weight:500;
+  font-family:'Fraunces Full',var(--display);
+  font-optical-sizing:none;
+  font-variation-settings:"SOFT" 40,"WONK" 0,"opsz" 30;
+}
+
+/* Publication and Hub metadata, resources, filters and distinctions follow G4. */
+html body main :is(
+  #publications #list .paper-authors, #publications .contribution-inline,
+  #publications .venue em, #paper-detail .authors, #paper-detail .venue,
+  #publications a[data-resource], .hub-links a[data-resource],
+  #filters button[data-topic], #hub button[data-filter],
+  #hub .subtitle, #hub .meta, #hub time, #hub .topics, #hub .more,
+  #hub > p, #hub [data-panel] > p,
+  a.back, .notes .byline, .notes .byline time, .notes .tags,
+  a.back + h1.detail-heading + time,
+  #publications .venue span, #paper-detail .award, #news .award, #hub .featured
+) {
+  font-family:var(--prose-font);
+  font-variation-settings:var(--prose-axes);
+}

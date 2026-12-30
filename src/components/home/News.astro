@@ -1,0 +1,234 @@
+---
+import {news} from '../../lib/data';
+
+const items = [...news].sort((a,b) => b.date.localeCompare(a.date));
+const years = [...new Set(items.map(item => item.date.slice(0,4)))];
+const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const schools: Record<string, string> = {
+  HNU: 'Hunan University',
+  'NTU Singapore': 'Nanyang Technological University, Singapore',
+  SJTU: 'Shanghai Jiao Tong University',
+  XJTU: 'Xi’an Jiaotong University',
+};
+---
+<section id="news">
+  <h2>News</h2>
+  <button type="button" id="news-jump" aria-controls="news-timeline" hidden><span><span class="jump-label">More news</span> <span class="jump-arrow" aria-hidden="true">↓</span></span></button>
+  <div class="years section-tabs" role="group" aria-label="Filter news by year" hidden>
+    {['All', ...years].map(year => (
+      <button type="button" data-year={year} aria-pressed={year === 'All'}>{year}</button>
+    ))}
+  </div>
+  <span class="sr-only" role="status" id="news-status"></span>
+  <div id="news-timeline" role="region" aria-label="News timeline" tabindex="0">
+    {items.map(({date, text, link}, index) => (
+      <div class="entry" data-year={date.slice(0,4)}>
+        {date.slice(0,4) !== items[index-1]?.date.slice(0,4) &&
+          <h3 class="year-heading">{date.slice(0,4)}</h3>}
+        <div class="event">
+          <time class="timeline-date" datetime={date}>{months[Number(date.slice(5))-1]}</time>
+          <span>{text.replace(/ (\S+)$/, '\u00a0$1').split('**').map((part,i) =>
+            i % 2 === 0 ? part.split(/\b(Oral|Spotlight|Highlight)\b/).map((word, j) =>
+              j % 2 ? <span class="award">{word}</span> : word
+            ) : i === 1 && link ?
+              <a href={link} target={link.startsWith('https://') ? '_blank' : undefined}
+                rel={link.startsWith('https://') ? 'noopener' : undefined} class:list={{preprint: link.endsWith('/SE-MMAgents/')}}>{part}</a> :
+              <strong title={schools[part]} class:list={{venue: text.includes('was accepted')}}>{part}</strong>
+          )}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('#news .years')!;
+  const timeline = document.getElementById('news-timeline')!;
+  const buttons = nav.querySelectorAll('button');
+  const entries = timeline.querySelectorAll<HTMLElement>('.entry');
+  const jump = document.querySelector<HTMLButtonElement>('#news-jump')!;
+  const label = jump.querySelector<HTMLElement>('.jump-label')!;
+  const arrow = jump.querySelector<HTMLElement>('.jump-arrow')!;
+  function updateFade() {
+    const overflow = timeline.scrollHeight - timeline.clientHeight;
+    const more = overflow - timeline.scrollTop > 1;
+    timeline.classList.toggle('has-more', more);
+    jump.hidden = overflow <= 1;
+    const latest = !more;
+    if (jump.classList.contains('to-latest') !== latest) {
+      jump.classList.toggle('to-latest', latest);
+      label.textContent = more ? 'More news' : 'Latest news';
+      arrow.textContent = more ? '↓' : '↑';
+    }
+  }
+  jump.addEventListener('click', () => {
+    const bottom = timeline.scrollTop + timeline.clientHeight;
+    const firstUnread = Array.from(entries).find(entry =>
+      !entry.hidden && entry.offsetTop > timeline.scrollTop + 5 &&
+      entry.offsetTop + entry.offsetHeight > bottom + 1
+    );
+    const next = firstUnread ? firstUnread.offsetTop - 4 : bottom;
+    timeline.scrollTo({
+      top: timeline.classList.contains('has-more') ? next : 0,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  });
+
+  // Extend only the inner scroll range to the nearest complete entry.
+  function alignLastPage() {
+    const mobile = matchMedia('(max-width:850px)').matches;
+    const visible = Array.from(entries).filter(entry => !entry.hidden);
+    const last = visible.at(-1);
+    let extra = 0;
+    if (mobile && last) {
+      const end = last.offsetTop + last.offsetHeight;
+      const limit = end - timeline.clientHeight;
+      if (limit > 1) {
+        const first = visible.find(entry => entry.offsetTop - 4 >= limit);
+        if (first) extra = first.offsetTop - 4 - limit;
+      }
+    }
+    timeline.style.setProperty('--news-tail', extra + 'px');
+  }
+
+  // Size the mobile viewport from the first five unfiltered updates, even after rotation.
+  function layout() {
+    if (matchMedia('(max-width:767px)').matches && entries.length >= 5) {
+      const hidden = [...entries].filter(entry => entry.hidden);
+      hidden.forEach(entry => entry.hidden = false);
+      const last = entries[4];
+      timeline.style.height = Math.max(240, last.offsetTop + last.offsetHeight + 9) + 'px';
+      hidden.forEach(entry => entry.hidden = true);
+    } else {
+      timeline.style.removeProperty('height');
+    }
+    alignLastPage();
+    updateFade();
+  }
+
+  function selectYear(button:HTMLButtonElement) {
+    const year = button.dataset.year;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    entries.forEach(entry => {
+      entry.hidden = year !== 'All' && entry.dataset.year !== year;
+    });
+    timeline.scrollTop = 0;
+    alignLastPage();
+    updateFade();
+  }
+  function saveYear(){
+    const year = nav.querySelector<HTMLButtonElement>('[aria-pressed=true]')!.dataset.year;
+    history.replaceState({...history.state, year, newsTop:timeline.scrollTop}, '');
+  }
+  function restoreYear(){
+    const saved = Array.from(buttons).find(button=>button.dataset.year===history.state?.year);
+    if(saved) {
+      selectYear(saved);
+      timeline.scrollTop = history.state.newsTop ?? 0;
+    } else saveYear();
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    selectYear(button);
+    const count = timeline.querySelectorAll('.entry:not([hidden])').length;
+    document.getElementById('news-status')!.textContent =
+      `${button.dataset.year}: ${count} news ${count === 1 ? 'item' : 'items'} shown.`;
+    saveYear();
+  }));
+  window.addEventListener('popstate',restoreYear);
+  // Save before a reload starts. pagehide can fire after history is snapshotted.
+  let saveTimer:number;
+  timeline.addEventListener('scroll',()=>{
+    clearTimeout(saveTimer);
+    saveTimer=window.setTimeout(saveYear,100);
+  },{passive:true});
+  nav.hidden = false;
+  restoreYear();
+  timeline.addEventListener('scroll', updateFade, {passive:true});
+  new ResizeObserver(layout).observe(nav);
+  layout();
+  document.fonts.ready.then(layout);
+  window.addEventListener('sitefontschange', () => {
+    layout();
+    document.fonts.ready.then(layout);
+  });
+</script>
+
+<style>
+  #news {
+    color:var(--text);
+    font:450 14.5px/1.55 var(--body);
+    letter-spacing:.005em;
+  }
+  .years { margin-bottom:12px; }
+  #news #news-jump {
+    margin:0; border:0; border-radius:0; background:none;
+    font:550 13.5px/20px var(--body); letter-spacing:.13px;
+  }
+  #news #news-jump:is(:focus-visible,:active) { color:var(--link-hover) }
+  .jump-arrow { display:inline-block }
+  .event:has(a:focus-visible) { --event-accent:var(--primary) }
+  .event:has(a:focus-visible) time { color:var(--primary) }
+  @media (hover:hover) and (pointer:fine) {
+    .event:hover { --event-accent:var(--primary) }
+    .event:hover time { color:var(--primary) }
+    #news #news-jump:hover { color:var(--link-hover) }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    time { transition:color 180ms ease-out }
+    .event::after { transition:background-color 180ms ease-out, border-color 180ms ease-out }
+    #news-jump { transition:color 180ms ease-out, background-color 180ms ease-out }
+    #news-jump:active { transition-duration:90ms }
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    #news-jump { --direction:1 }
+    #news-jump.to-latest { --direction:-1 }
+    .jump-arrow { transition:transform 180ms ease-out }
+    #news-jump:is(:hover,:focus-visible) .jump-arrow { transform:translateY(calc(2px * var(--direction))) }
+    #news-jump:active .jump-arrow { transform:translateY(calc(1px * var(--direction))); transition-duration:90ms }
+  }
+  #news-timeline.has-more {
+    mask-image:linear-gradient(to bottom, black calc(100% - 12px), transparent);
+  }
+  #news-jump:focus-visible { outline:2px solid var(--link); outline-offset:2px }
+  #news h3 { margin:16px 0 4px; }
+  .event {
+    position:relative; display:grid; grid-template-columns:45px minmax(0,1fr);
+    padding:4px 0 4px 24px;
+  }
+  .event::before, .event::after { content:''; position:absolute }
+  .event::before { left:5px; top:0; bottom:0; width:1px; background:#d4e1f2 }
+  .event::after {
+    left:1px; top:10.75px; box-sizing:border-box; width:9px; height:9px;
+    background:var(--event-accent,white); border:1.5px solid var(--event-accent,#85a2c9); border-radius:50%;
+  }
+  time { line-height:1.6; letter-spacing:.01em; padding-top:1px }
+  #news a { font:inherit; color:inherit; text-decoration:none; transition:color .2s, background-color .2s }
+  #news a:hover, #news a:focus-visible { text-decoration:underline; color:var(--primary) }
+  #news a.preprint { padding:1px 7px; border-radius:7px; font-weight:600; box-decoration-break:clone }
+  strong { color:var(--heading); font-weight:650 }
+  strong.venue { white-space:nowrap }
+  #news-timeline {
+    position:relative; box-sizing:border-box; height:240px; overflow-y:auto;
+    padding:4px 6px 0 0; scrollbar-width:thin; scrollbar-color:#d8e4f4 transparent;
+  }
+  #news-timeline:hover, #news-timeline:focus-visible { scrollbar-color:#94aed1 transparent }
+  #news-timeline:focus-visible { outline:1px solid var(--primary); outline-offset:3px }
+  #news .entry:nth-child(1 of :not([hidden])) h3 { margin-top:0 }
+  @media(max-width:767px) {
+    #news { font-size:14px }
+    .event { padding-left:18px; grid-template-columns:38px minmax(0,1fr) }
+    #news a.preprint { padding:0 }
+  }
+  #news-jump {display:none}
+  @media (max-width:850px) {
+    #news {position:relative}
+    .years {margin-bottom:10px}
+    #news h3 {margin-top:14px}
+    #news-timeline::after {content:""; display:block; height:var(--news-tail, 0px)}
+    #news #news-jump:not([hidden]) {
+      display:inline-flex; align-items:center; justify-content:center;
+      position:absolute; right:0; top:-6px; min-height:44px;
+      padding:0 5px;
+    }
+  }
+</style>

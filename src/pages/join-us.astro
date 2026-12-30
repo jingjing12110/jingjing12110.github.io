@@ -1,0 +1,178 @@
+---
+import {profile} from '../lib/data';
+import Layout from '../layouts/BaseLayout.astro';
+import {compiledContent} from '../content/join-us.md';
+
+// Resolve the address at build time, including the mailto link, without client JavaScript.
+const email = profile.email;
+if (!/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+$/.test(email)) {
+  throw new Error('Invalid contact email in profile.yaml');
+}
+const content = (await compiledContent()).replaceAll('{{profile.email}}', email);
+---
+<Layout
+  title={`Join Us | ${profile.group}`}
+  description={`Explore Ph.D. and master’s research opportunities in multimodal AI, multimodal agents, and intelligent manufacturing with ${profile.name} at ${profile.affiliation}.`}
+>
+  <div class="join-us">
+    <h1 class="page-title">Join Us</h1>
+    <Fragment set:html={content}/>
+  </div>
+</Layout>
+
+<script>
+  const subject = document.querySelector<HTMLElement>('.application dd code');
+  if (subject) {
+    const text = subject.textContent!.trim();
+    const status = document.createElement('span');
+    status.setAttribute('role', 'status');
+    status.className = 'copy-status';
+    subject.after(status);
+    subject.tabIndex = 0;
+    subject.setAttribute('role', 'button');
+    subject.setAttribute('aria-label', 'Copy email subject: ' + text);
+    let timer: number;
+    subject.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      if (!event.repeat) subject.click();
+    });
+    subject.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied ✓';
+        timer = window.setTimeout(() => status.textContent = '', 1500);
+      } catch {
+        window.getSelection()?.selectAllChildren(subject);
+        status.textContent = 'Selected · Copy manually';
+        timer = window.setTimeout(() => status.textContent = '', 3000);
+      }
+    });
+  }
+</script>
+
+<style>
+  .join-us {
+    --section-indent: 2.0625rem;
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .join-us h1 { margin-bottom: .65rem; }
+  .join-us :global(h3) {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 28px 0 12px;
+  }
+  .join-us :global(h3)::before {
+    content: "";
+    flex: 0 0 20.7px;
+    height: 20.7px;
+    background: var(--primary);
+    mask: var(--icon) center / contain no-repeat;
+  }
+  .join-us :global(#how-to-apply) {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='4' width='20' height='16' rx='3'/><path d='m3 6 9 7 9-7'/></svg>");
+  }
+  .join-us :global(#what-you-can-expect) {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='m16.5 7.5-2.8 6.2-6.2 2.8 2.8-6.2Z'/></svg>");
+  }
+  .join-us :global(#what-i-look-for) {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='10.5' cy='10.5' r='7.8'/><path d='m16 16 5.5 5.5'/></svg>");
+  }
+  .join-us :global(h3)::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #dae5f3;
+  }
+  .join-us :global(#what-i-look-for + p) { margin-left: var(--section-indent); }
+  .join-us :global(ul) { padding-left: calc(var(--section-indent) + 1.45em); margin: .75rem 0 1rem; }
+  .join-us :global(ul > li) { position: relative; }
+  .join-us :global(li + li) { margin-top: 8px; }
+  .join-us :global(ul > li::marker) { content: ""; }
+  .join-us :global(ul > li::before) {
+    content: "📌";
+    background: linear-gradient(100deg,
+      color-mix(in srgb, var(--lavender) 25%, #9166cb),
+      color-mix(in srgb, var(--ice) 20%, #4786ce));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform: scale(.9);
+    transform-origin: left center;
+    position: absolute;
+    left: -1.45em;
+    top: 0;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .join-us :global(ul > li::before) {
+      transition: transform 180ms ease-out, filter 180ms ease-out;
+    }
+    .join-us :global(ul > li:hover::before) {
+      transform: scale(.9) rotate(6deg);
+      filter: brightness(.92);
+    }
+  }
+  .join-us :global(li strong) { color: var(--heading); }
+  .join-us :global(.application) {
+    margin: .85rem 0 .85rem var(--section-indent);
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #edf4fd, #f5f8fd 55%, transparent);
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+  }
+  .join-us :global(.application p) {
+    margin: 0 0 8px;
+  }
+  .join-us :global(dl) {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .2rem 1.25rem;
+    margin: 0;
+  }
+  .join-us :global(dt) { color: var(--heading); font-weight: 600; }
+  .join-us :global(dd) { margin: 0; font-weight: 500; }
+  .join-us :global(.application dd:has(.copy-status)) { position:relative }
+  .join-us :global(code[role=button]) { cursor:pointer; user-select:text; border-radius:4px }
+  .join-us :global(code[role=button]:focus-visible) {
+    outline:2px solid var(--link); outline-offset:2px; background:#dae9fa;
+  }
+  .join-us :global(.copy-status) {
+    position:absolute; left:0; top:100%; pointer-events:none; z-index:1;
+    background:var(--primary); color:white; border-radius:5px;
+    font:500 12px/20px var(--body); white-space:nowrap;
+  }
+  .join-us :global(.copy-status:not(:empty)) { padding:0 7px }
+  .join-us :global(code:focus-visible + .copy-status:empty)::before {
+    content:"Copy"; padding:0 7px;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .join-us :global(code[role=button]:hover) { background:#dae9fa }
+    .join-us :global(code:hover + .copy-status:empty)::before {
+      content:"Copy"; display:block; padding:0 7px 0 23px;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Crect x='8' y='8' width='13' height='13' rx='2'/%3E%3Cpath d='M5 16H3V3h13v2'/%3E%3C/svg%3E") no-repeat 5px center;
+    }
+  }
+  .join-us :global(code[role=button]:active) { background:#cddef5 }
+  @media (prefers-reduced-motion:no-preference) {
+    .join-us :global(code[role=button]) { transition:background-color 180ms ease-out }
+    .join-us :global(code[role=button]:active) { transition-duration:90ms }
+  }
+  @media (max-width: 850px) {
+    .join-us :global(h3) { margin-top: 24px; }
+  }
+  @media (max-width: 600px) {
+    .join-us :global(.application) { padding-inline: 12px; }
+  }
+  @media (max-width: 480px) {
+    .join-us { --section-indent: .5rem; }
+    .join-us :global(dd code) { display: block; white-space: normal; text-wrap: balance; }
+    .join-us :global(dl) { grid-template-columns: 1fr; gap: 0; }
+    .join-us :global(dd + dt) { margin-top: .5rem; }
+  }
+</style>

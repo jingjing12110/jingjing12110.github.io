@@ -1,0 +1,9 @@
+- slug: multimodal-learning-signal
+  title: "What Makes a Good Learning Signal for Multimodal Models?"
+  subtitle: "Lessons from SFT, RL Post-Training, and Test-Time Scaling"
+  hideSpeaker: true
+  speaker: "Jingjing Jiang"
+  date: "2026-10"
+  type: "Research Talk"
+  links:
+    Slides: "/slides/talks/multimodal-learning-signal.pdf"

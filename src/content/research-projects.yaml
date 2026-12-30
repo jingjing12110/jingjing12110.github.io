@@ -1,0 +1,15 @@
+# true 显示，false 隐藏。没有有效项目时自动隐藏。
+visible: true
+
+# 按开始年份倒序展示。取消下方注释并替换为实际项目，可复制多条。
+# 仅 title 必填。填写 description、grant 或 url 中任一项即显示 Details。
+projects:
+#   - title: Project title
+#     period: 2027–2029
+#     agency: Funding agency
+#     program: Funding program
+#     role: PI
+#     grant: "00000000"
+#     description: >-
+#       Brief project description.
+#     url: https://example.org/

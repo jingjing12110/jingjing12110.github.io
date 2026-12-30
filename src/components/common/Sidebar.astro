@@ -1,0 +1,213 @@
+---
+import {profile as p} from '../../lib/data';
+const ProfileName = Astro.url.pathname === '/' ? 'h1' : 'div';
+---
+<aside id="profile">
+  <img src={p.photo} alt={p.name}/>
+  <ProfileName class="profile-name">{p.name}</ProfileName>
+  <p>{p.position}</p>
+  <div class="university">{p.affiliation}</div>
+  <div class="institute"><a class="highlight-link" href={p.instituteUrl} target="_blank" rel="noopener noreferrer">{p.institute}</a></div>
+  <div class="contact-icons" role="group" aria-label="Contact and academic profiles">
+    <a href={'mailto:'+p.email} data-tip="Email" aria-label={'Email '+p.email}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+        <rect x="2" y="4.5" width="20" height="15" rx="3"/>
+        <path d="m3 6 8 6.3q1 .8 2 0L21 6"/>
+      </svg>
+    </a>
+    <a href={p.links['Google Scholar']} data-tip="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1 0 10.5l4.8 3.9a7.6 7.6 0 0 1 14.4 0l4.8-3.9Z"/>
+        <circle cx="12" cy="16.7" r="6.3"/>
+        <path fill="white" d="M16.2 16H12v1.6h2.5a2.7 2.7 0 1 1-.7-2.9l1.2-1.2a4.4 4.4 0 1 0 1.2 2.5"/>
+      </svg>
+    </a>
+    <a href={p.links.GitHub} data-tip="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.32c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/>
+      </svg>
+    </a>
+    {['Hugging Face','WeChat'].map(name=>{
+      const url=p.links[name] || undefined;
+      return <a aria-haspopup={name==='WeChat' && url ? 'dialog' : undefined} href={url} aria-label={name} data-tip={url ? name : name+' · Coming soon'}
+        role={url ? undefined : 'img'} target={url ? '_blank' : undefined} rel={url ? 'noopener noreferrer' : undefined}>
+        {name==='Hugging Face' ? <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/>
+        </svg> : <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M8.9 2C4 2 0 5.2 0 9.2c0 2.3 1.3 4.3 3.4 5.7l-.9 2.9 3.3-1.7q1.2.35 2.7.35C7 11.3 11.9 7 17.6 7.5 16.6 4.3 13.1 2 8.9 2ZM5.9 6a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3Zm6 0a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3Z"/>
+          <path fill-rule="evenodd" d="M16.7 8.6c4 0 7.3 2.7 7.3 6 0 1.9-1.1 3.6-2.8 4.7l.7 2.6-2.8-1.6q-1.2.35-2.4.35c-4 0-7.3-2.7-7.3-6s3.3-6.05 7.3-6.05Zm-2.5 3.3a1 1 0 1 0 0 2 1 1 0 1 0 0-2Zm5 0a1 1 0 1 0 0 2 1 1 0 1 0 0-2Z"/>
+        </svg>}
+      </a>
+    })}
+    {p.links.LinkedIn && <a href={p.links.LinkedIn} data-tip="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.33 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.11 20.45H3.55V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/>
+      </svg>
+    </a>}
+  </div>
+  <a class="group-link" href="/group/" aria-label={p.group}>
+    <span>{p.group.replace(' Research Group','')}<small>Research Group</small></span>
+  </a>
+</aside>
+{p.links.WeChat && <dialog id="wechat-card" aria-labelledby="wechat-caption">
+  <form method="dialog">
+    <button aria-label="Close WeChat QR code" autofocus>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M6 18 18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </form>
+  <img src={p.links.WeChat} alt="WeChat QR code" loading="lazy"/>
+  <p id="wechat-caption">Scan to connect on WeChat</p>
+</dialog>}
+<script>
+  const card = document.querySelector<HTMLDialogElement>('#wechat-card');
+  if (card) {
+    document.querySelector('#profile a[aria-haspopup="dialog"]')?.addEventListener('click', event => {
+      if (!(event instanceof MouseEvent) || !card.showModal || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      card.showModal();
+    });
+    card.addEventListener('click', event => {
+      if (event.target !== card) return;
+      const r = card.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right ||
+          event.clientY < r.top || event.clientY > r.bottom) card.close();
+    });
+  }
+</script>
+<style>
+  :global(html:has(#wechat-card[open])) {overflow:hidden}
+  #wechat-card {
+    box-sizing:border-box; width:min(90vw,340px); border:0; border-radius:16px;
+    background:white; color:#52657d; padding:0 16px 16px; text-align:center;
+  }
+  #wechat-card::backdrop {background:rgba(13,23,47,.68)}
+  #wechat-card button {
+    display:grid; place-items:center; width:44px; height:44px; margin:0 -10px 0 auto;
+    padding:0; color:inherit; background:transparent;
+  }
+  #wechat-card button:is(:hover,:focus-visible) {color:var(--primary); background:#eaf2fc}
+  #wechat-card img {display:block; width:100%; max-height:calc(100dvh - 140px); object-fit:contain}
+  #wechat-caption {font-size:14px; line-height:20px; margin:10px 0 0}
+  #profile .profile-name {margin-top:14px;margin-bottom:var(--name-gap,12px)}
+  /* Align visible glyph edges with the portrait axis, accounting for side bearings. */
+  #profile .profile-name {text-indent:-1.1px}
+  #profile p {text-indent:.2px}
+  #profile .university {text-indent:-1.2px}
+  @media (max-width:600px) {
+    :global(body:has(#group, #hub, .join-us)) #profile :is(.profile-name,p,.university) {text-indent:0}
+  }
+  #profile p {font-size:15px;margin:0 0 var(--position-gap,8px);color:var(--text);font-weight:550}
+  #profile .university {color:var(--text);font-size:15px;font-weight:550;line-height:23.8px}
+  #profile .institute a:not(:hover,:focus-visible,:active) {color:inherit}
+  @media (hover:none),(pointer:coarse) {
+    #profile .institute a:not(:focus-visible,:active) {color:inherit}
+  }
+  #profile .institute a {font-weight:inherit;font-size:inherit;line-height:inherit}
+  #profile .institute {
+    display:block;text-wrap:balance;max-width:225px;
+    font:italic 450 13px/18px Raleway,sans-serif;letter-spacing:.005em;
+    margin:var(--university-gap,5px) auto var(--institute-gap,16px);color:var(--text);
+  }
+  /* Centered text offsets the first line by half its indent: -0.3px / -0.6px. */
+  #profile .institute {
+    position:relative; left:-.6px; text-indent:.6px;
+  }
+  @media (max-width:600px) {
+    :global(body:has(#group, #hub, .join-us)) #profile .institute {left:auto; text-indent:0}
+  }
+  .contact-icons {
+    width:min(96%,214px);margin:auto; padding:8px 0;gap:1px;
+    position:relative; border-block:1px solid transparent;
+  }
+  .contact-icons::before, .contact-icons::after {
+    content:""; position:absolute; left:50%; transform:translateX(-50%);
+    width:min(200px,100%); height:1px; pointer-events:none;
+    background:linear-gradient(90deg,transparent,#d6e2ef 6%,#d6e2ef 94%,transparent);
+  }
+  .contact-icons::before {top:-1px}
+  .contact-icons::after {
+    bottom:-1px;
+  }
+  aside .group-link {
+    position:relative; left:-4px;
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:16px; color:#30588b; text-align:center; text-decoration:none;
+  }
+  .group-link::before {
+    content:""; width:42.5px; height:33px; margin-bottom:3px;
+    background:url('/images/branding/logo.svg') center/contain no-repeat;
+  }
+  .group-link > span {white-space:nowrap;font:650 18px/21px Raleway,sans-serif;letter-spacing:-.03em}
+  .group-link small {display:block;font:500 12.5px/17px Raleway,sans-serif;letter-spacing:.18px;color:#526681}
+  #profile .group-link:is(:focus-visible,:active) {color:#1d304e}
+  @media (hover:hover) and (pointer:fine) {
+    #profile .group-link:hover {color:#1d304e}
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .group-link::before {transition:transform 180ms ease-out}
+    .group-link:is(:hover,:focus-visible)::before {transform:scale(1.04)}
+    .group-link:active::before {transform:scale(1.02); transition-duration:90ms}
+  }
+  /* Shift the desktop profile as a unit without resizing either grid column. */
+  @media (min-width:851px) {
+    #profile {margin-inline:5.25% -5.25%}
+  }
+  @media(min-width:851px) and (max-height:720px) {aside{position:static}}
+  @media(max-width:850px) {
+    #profile {--name-gap:10px;--institute-gap:14px}
+    #profile .profile-name {margin-top:12px}
+    aside .group-link {margin-top:14px}
+  }
+  @media(max-width:600px) {
+    #profile {--name-gap:6px;--position-gap:5px;--university-gap:3px;--institute-gap:10px}
+    #profile .profile-name {margin-top:10px}
+    aside .group-link {margin-top:10px}
+  }
+  @media(max-width:850px) {
+    :global(main:has(.detail-heading)) #profile { display:none }
+    :global(body:has(#group, #hub, .join-us) main) #profile {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 225px);
+      justify-content: center;
+      column-gap: 14px;
+      text-align: left;
+      --name-gap: 1px;
+      --position-gap: 1px;
+      --university-gap: 2px;
+      --institute-gap: 0px;
+      margin-bottom: 18px;
+    }
+    :global(body:has(#group, #hub, .join-us) main) #profile > img {
+      grid-row: 1 / 5;
+      align-self: center;
+      width: 72px;
+      border-width: 3px;
+    }
+    :global(body:has(#group, #hub, .join-us) main) #profile .profile-name { margin-top: 0 }
+    :global(body:has(#group, #hub, .join-us) main) #profile .institute { margin-inline: 0 }
+    :global(body:has(#group, #hub, .join-us) main) #profile .contact-icons { grid-column: 1 / -1; margin-top: 10px }
+    :global(body:has(#group, #hub, .join-us)) #profile .group-link { display: none }
+  }
+  @media (max-width:850px) and (max-height:500px) and (orientation:landscape) {
+    :global(main:has(#about)) #profile {
+      display:grid;
+      grid-template-columns:80px minmax(0,230px);
+      justify-content:center;
+      column-gap:16px;
+      text-align:left;
+      --name-gap:1px;
+      --position-gap:1px;
+      --university-gap:2px;
+      --institute-gap:0px;
+      margin-bottom:16px;
+    }
+    #profile > img {grid-row:1 / 5;align-self:center;width:80px}
+    #profile .profile-name {margin-top:0}
+    #profile .institute {margin-inline:0}
+    #profile .contact-icons {grid-column:1 / -1;margin-top:8px}
+    #profile .group-link {grid-column:1 / -1}
+  }
+</style>

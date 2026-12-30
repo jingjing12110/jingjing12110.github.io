@@ -1,0 +1,82 @@
+---
+const items = [
+  ['About', '/#about', '/'],
+  ['Research', '/#research'],
+  ['News', '/#news'],
+  ['Publications', '/#publications'],
+  ['Hub', '/hub/'],
+  ['Group', '/group/'],
+  ['Join Us', '/join-us/'],
+];
+const path = Astro.url.pathname;
+---
+<nav aria-label="Main">
+  {items.map(([label, href, root = href]) => {
+    const selected = root === '/' ? path === '/' : path.startsWith(root);
+    return <a href={href} aria-current={selected ? (path === href ? 'page' : 'location') : undefined}>{label}</a>;
+  })}
+</nav>
+
+<script>
+  const nav = document.querySelector('body > nav')!;
+  const sections = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="/#"]'))
+    .map(link => ({link, section: document.getElementById(link.hash.slice(1))}))
+    .filter(item => item.section);
+
+  if (sections.length) {
+    const profile = document.querySelector('main:has(#about) > #profile');
+    let current = sections[0].link;
+    function update() {
+      profile?.toggleAttribute('data-scrolled', window.scrollY > 0);
+      // Keep the heading just below the sticky bar in the active section.
+      const threshold = Math.max(nav.getBoundingClientRect().bottom + 48, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 4);
+      let next = sections[0].link;
+      for (const {link, section} of sections) {
+        if (section!.getBoundingClientRect().top <= threshold) next = link;
+      }
+      if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+        next = sections[sections.length - 1].link;
+      }
+      if (next !== current) {
+        current.removeAttribute('aria-current');
+        next.setAttribute('aria-current', 'location');
+        current = next;
+      }
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    window.addEventListener('pageshow', update);
+    const observer = new ResizeObserver(update);
+    sections.forEach(({section}) => observer.observe(section!));
+    update();
+  }
+</script>
+
+<style>
+  nav a { position:relative; text-decoration:none }
+  nav a[aria-current] { color:var(--primary) }
+  @media (hover:hover) and (pointer:fine) {
+    nav a:hover { color:var(--primary) }
+    nav a[aria-current]:hover { color:var(--link-hover) }
+  }
+  nav a:active { color:var(--link-hover) }
+  nav a:focus-visible { outline:2px solid var(--link); outline-offset:2px }
+  nav a::after {
+    content:"";
+    position:absolute;
+    inset:auto 0 -2px;
+    height:2px;
+    background:var(--primary);
+    transform:scaleX(0);
+    pointer-events:none;
+  }
+  nav a[aria-current]::after { transform:scaleX(1) }
+  @media (max-width:850px) {
+    nav a::after { inset:auto 5px 0 }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    nav a { transition:color 180ms ease-out }
+    nav a:active { transition-duration:90ms }
+    nav a::after { transition:transform 180ms ease-out }
+  }
+</style>

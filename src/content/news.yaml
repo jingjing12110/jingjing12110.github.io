@@ -1,0 +1,29 @@
+# Conference dates refer to acceptance notifications. Awards describe presentation formats.
+- date: 2027-01
+  text: I joined **HNU** as an Associate Professor! 🏫
+- date: 2026-11
+  text: My survey on **Self-Evolving Multimodal Agents** is out! 📖
+  link: https://jingjing12110.github.io/SE-MMAgents/
+- date: 2026-09
+  text: "Never Stop Learning was accepted to **NeurIPS 2026**! 🎉"
+- date: 2026-09
+  text: "More Than Meets the Eye? was accepted to **NeurIPS 2026**! 🎉"
+- date: 2026-07
+  text: I went on a study tour at **INSEAD**. 🇫🇷
+- date: 2025-09
+  text: "CoRL was accepted to **NeurIPS 2025** (Spotlight)! 🎉"
+- date: 2025-06
+  text: "Corvid was accepted to **ICCV 2025** (Highlight)! 🎉"
+- date: 2025-02
+  text: I joined **NTU Singapore** as a visiting researcher. 🇸🇬
+- date: 2024-08
+  text: I received an **NSFC Young Scientists Fund** grant! 🏆
+- date: 2023-08
+  text: I joined **SJTU** as a postdoctoral researcher. 🏛️
+# Accepted July 18, 2023. The journal issue appeared in 2024.
+- date: 2023-07
+  text: "CIB was accepted by **IJCV**! 🎉"
+- date: 2023-06
+  text: I received my Ph.D. from **XJTU**! 🎓
+- date: 2023-02
+  text: "MixPHM was accepted to **CVPR 2023**! 🎉"

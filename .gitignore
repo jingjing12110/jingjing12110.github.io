@@ -1,0 +1,55 @@
+# Dependencies and generated Astro output
+node_modules/
+dist/
+.astro/
+
+# Local configuration
+.env*
+!.env.example
+
+# Logs and caches
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+*.tsbuildinfo
+
+# Operating systems and editors
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python font utilities
+__pycache__/
+*.py[cod]
+.venv/
+
+# Private workspace, local macOS launcher and project archives
+/.local/
+/docs/MAINTENANCE.md
+/src/content/hub/README.md
+/preview.command
+/*.bundle
+
+# Temporary files at the repository root
+/tmp/
+/temp/
+/backup/
+/backups/
+/archive/
+/archives/
+/screenshots/
+/portrait-options/
+
+# Browser tests
+/playwright-report/
+/test-results/

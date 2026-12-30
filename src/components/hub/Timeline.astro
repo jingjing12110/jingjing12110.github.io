@@ -1,0 +1,25 @@
+---
+import EntryContent from './EntryContent.astro';
+import {shortDate} from '../../lib/hub';
+const {entries,view} = Astro.props;
+const years = new Set(entries.map(post=>post.date.slice(0,4)));
+---
+{Array.from(years).map(year=>
+  <div class="entries">
+    <h3 class="year-heading">{year}</h3>
+    {entries.filter(post=>post.date.startsWith(year)).map(post=>
+      <article class="timeline" data-category={post.category} data-hub-title={post.title}>
+        <time class="timeline-date" datetime={post.date}>{shortDate(post.date)}</time>
+        <EntryContent {post} {view} timeline/>
+      </article>)}
+  </div>)}
+<style>
+  .entries > h3 { margin:24px 0 0; }
+  .entries:first-child > h3 { margin-top:var(--hub-gap); }
+  article > time { line-height:21.6px; font-variant-numeric:tabular-nums }
+  .timeline { grid-template-columns:76px minmax(0,1fr) }
+  @media(max-width:850px){ .entries > h3 { margin-top:20px } }
+  @media(max-width:600px){
+    article.timeline { grid-template-columns:minmax(0,1fr); gap:4px }
+  }
+</style>

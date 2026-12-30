@@ -1,0 +1,14 @@
+- name: Large Multimodal Models
+  groups:
+    - Understanding · Reasoning · Generation
+    - Post-Training · Self-Improvement
+    - MLLMs · VLMs · VLAs
+- name: Multimodal Agents
+  groups:
+    - Self-Evolution · Co-Evolution · Recursive Self-Improvement
+    - Planning · Memory · Skills
+- name: Multimodal AI for Advanced Manufacturing
+  groups:
+    - Engineering Drawing Understanding · Reasoning
+    - CAD Generation · Editing
+    - Engineering Agents

@@ -1,0 +1,44 @@
+---
+import CategoryTag from './CategoryTag.astro';
+import Resources from './Resources.astro';
+import {shortDate} from '../../lib/hub';
+const {post, view, timeline = false} = Astro.props;
+const {category} = post;
+const type = category==='talks' && post.event==='Research Talk' ? undefined : post.event;
+const event = [type,post.venue].filter(Boolean).join(' · ');
+const detail = post.external ? undefined : '/hub/'+post.slug+'/';
+const Heading = timeline ? 'h4' : 'h3';
+const date = shortDate(post.date);
+const meta = [
+  !post.hideSpeaker && !post.hideAuthor && post.author && (category==='seminars' ? 'Speaker: '+post.author : post.author),
+  event,
+  post.example && 'Example'
+].filter(Boolean).join(' · ');
+---
+<div>
+  <Heading class="title">
+    {view==='all' && <CategoryTag {category}/>}
+    {post.title}
+    {category==='blogs' && post.featured && <span class="featured"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1 12.8 6.9 19.3 7.8 14.6 12.3 15.7 18.8 10 15.7 4.3 18.8 5.4 12.3 .7 7.8 7.2 6.9Z"/></svg>Featured</span>}
+  </Heading>
+  {category==='talks' && post.subtitle && <div class="subtitle">{post.subtitle}</div>}
+  {post.summary && <p class="summary">{post.summary}</p>}
+  {view!=='all' && post.topics?.length && <div class="topics">{post.topics.map(topic=><span>{topic}</span>)}</div>}
+  {(meta || !timeline) && <div class="meta">
+    {meta}
+    {!timeline && <time datetime={post.date}>{meta && ' · '}{date}{post.date.length===7 ? ' ' : ', '}{post.date.slice(0,4)}</time>}
+  </div>}
+  <Resources links={post.links} href={detail} blog={category==='blogs'}/>
+</div>
+<style>
+  .title { margin:0 0 4px; font-size:17px; line-height:1.5 }
+  .title { color:var(--heading) }
+  .featured { font:600 12.5px/18px var(--font) }
+  .meta, .meta time { color:var(--muted-copy); font-size:13.5px; line-height:21px }
+  .subtitle, .summary { margin:6px 0 8px; color:var(--text); line-height:1.55 }
+  .topics { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px }
+  .topics span { padding:2px 8px; border-radius:5px; color:#526681; background:#eef3fa; font-size:12.5px; line-height:18px; font-weight:550 }
+  .featured { display:inline-block; margin-left:10px; white-space:nowrap; letter-spacing:.18px }
+  .featured svg { display:inline-block; font-size:12px; width:.9em; height:.9em; margin-right:.3em; vertical-align:-.08em }
+  @media(max-width:850px){ .meta { font-size:14px } }
+</style>

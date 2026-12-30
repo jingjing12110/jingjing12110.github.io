@@ -480,6 +480,7 @@ article footer a{margin-right:1em}
 
 /* The 1px portrait ring starts 6.25px below the first About line box. */
 @media (min-width:851px) {
+  #profile > img {width:54.56%; max-width:174px}
   main:has(#about) > #profile {margin-top:7.25px}
   body main:has(#about) > #profile:not([data-scrolled]) {
     top:min(var(--profile-top), calc(var(--content-top) + 7px));
